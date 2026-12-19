@@ -55,6 +55,8 @@ nav{display:flex;align-items:center;gap:14px;max-width:1320px;margin:0 auto;padd
 /* hero */
 .hero{background:var(--deep);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ht{font-size:clamp(32px,3.5vw,46px)}
+@media(min-width:821px){.ht span{display:block;white-space:nowrap}}
 .hero p.lead{font-size:18px;color:#cfe3e1;max-width:34em}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 26px}
 .facts{display:flex;gap:28px;flex-wrap:wrap;color:#cfe3e1;font-size:14px}
@@ -206,7 +208,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 <section class="hero band" id="home">
   <div class="wrap">
     <div>
-      <h1>Psychotherapy, Career Counselling &amp; Research Guidance</h1>
+      <h1 class="ht"><span>Psychotherapy,</span> <span>Career Counselling</span> <span>&amp; Research Guidance</span></h1>
       <p class="lead">Online therapy and career counselling with Dr. Ahsan Iqbal, plus expert guidance for psychology students and researchers on proposals, theses and data analysis, with 60 free scales and study notes.</p>
       <div class="ctas">
         <a class="btn sun" href="#sessions">Book a session</a>
