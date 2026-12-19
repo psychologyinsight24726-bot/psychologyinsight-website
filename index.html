@@ -124,6 +124,7 @@ input[type=search],input[type=text],input[type=email],select{min-height:44px;pad
 .slot[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1e1606}
 .slot:disabled{text-decoration:line-through;opacity:.45;cursor:not-allowed}
 .sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.sessions.alt{background:var(--deep)}
 .care{margin-top:22px;padding:14px 16px;border-radius:12px;background:#ff6f5926;border:1px solid #ff6f5966;font-size:14px;color:#ffe1db}
 
 /* pricing */
@@ -195,7 +196,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
   <div class="links">
     <a href="assessment/index.html">Assessment</a>
     <a href="psychotherapy/index.html">Psychotherapy</a>
-    <a href="#sessions" data-sess="thesis">Research</a>
+    <a href="#research" data-sess="thesis">Research</a>
     <a href="#store" data-cat="tools">Research &amp; Clinical Tools</a>
     <a href="#store" data-cat="notes">Study Notes</a>
     <a href="#pricing">Pricing</a>
@@ -219,7 +220,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
       <div class="facts">
         <span><b>66</b>free scales and notes</span>
         <span><b>11</b>premium kits and templates</span>
-        <span><b>6</b>online session types</span>
+        <span><b>7</b>online session types</span>
       </div>
     </div>
     <svg viewBox="0 0 560 420" role="img" aria-label="A researcher's desk with a laptop showing a bell curve, a rating-scale questionnaire, notes and a video session window">
@@ -284,7 +285,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
   <div class="wrap grid5">
     <a class="feat" href="assessment/index.html" ><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="4" fill="#0e3b43"/><path d="M8 9h10M8 13h10M8 17h6" stroke="#ffb547" stroke-width="2.4" stroke-linecap="round"/></svg>Assessment</h3><p>Screening batteries for depression, anxiety, PTSD and more, plus 60 free scales.</p></a>
     <a class="feat" href="psychotherapy/index.html"><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 H22 V18 H12 L7 22 V18 H4 Z" fill="#0e3b43"/><circle cx="9" cy="11.5" r="1.6" fill="#ffb547"/><circle cx="13" cy="11.5" r="1.6" fill="#ffb547"/><circle cx="17" cy="11.5" r="1.6" fill="#ffb547"/></svg>Psychotherapy</h3><p>Guides to disorders and therapies, plus online sessions with Dr. Ahsan Iqbal.</p></a>
-    <a class="feat" href="#sessions" data-sess="thesis"><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#0e3b43" stroke-width="3"/><path d="M16 16 L22 22" stroke="#ffb547" stroke-width="3.4" stroke-linecap="round"/></svg>Research</h3><p>Help with your proposal, thesis, data analysis and results chapter.</p></a>
+    <a class="feat" href="#research" data-sess="thesis"><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#0e3b43" stroke-width="3"/><path d="M16 16 L22 22" stroke="#ffb547" stroke-width="3.4" stroke-linecap="round"/></svg>Research</h3><p>Help with your proposal, thesis, data analysis and results chapter.</p></a>
     <a class="feat" href="#store" data-cat="tools"><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="4" fill="#0e3b43"/><path d="M8 17 V12 M13 17 V8 M18 17 V14" stroke="#ffb547" stroke-width="3" stroke-linecap="round"/></svg>Research &amp; Clinical Tools</h3><p>Scoring kits, SPSS syntax, templates and validation guides.</p></a>
     <a class="feat" href="#store" data-cat="notes"><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6 C7 4 11 4 13 6 V22 C11 20 7 20 3 22 Z" fill="#0e3b43"/><path d="M23 6 C19 4 15 4 13 6 V22 C15 20 19 20 23 22 Z" fill="#ffb547"/></svg>Study Notes</h3><p>Free and premium notes for BS, MS and MPhil psychology.</p></a>
   </div>
@@ -319,22 +320,42 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 
 <section class="sessions band" id="sessions">
   <div class="wrap">
-    <h2>Book an online session</h2>
-    <p class="with">Sessions are with <b>Dr. Ahsan Iqbal</b>, Psychotherapist and Researcher.</p>
-    <p class="mute">Pick a session, a day and a time. Members get 10–20% off, and Researcher members get one research session free each month.</p>
+    <h2>Counselling, Psychotherapy &amp; Consultation</h2>
+    <p class="with">With <b>Dr. Ahsan Iqbal</b>, Psychotherapist and Researcher.</p>
+    <p class="mute">Confidential online sessions for emotional wellbeing, mental health concerns and career decisions. Pick a session, a day and a time. Members get 10–20% off.</p>
     <div class="book">
-      <div class="stype" id="stype"></div>
+      <div class="stype" id="stype-c" data-g="c"></div>
       <div class="cal">
-        <h3 id="calTitle">Choose a day</h3>
-        <div class="days" id="days"></div>
-        <div class="slots" id="slots"></div>
+        <h3 id="calTitle-c">Choose a day</h3>
+        <div class="days" id="days-c"></div>
+        <div class="slots" id="slots-c"></div>
         <div class="sum">
-          <div><div id="pick" class="mute" style="color:var(--mute)">No time picked yet</div><div class="price" id="spr"></div></div>
-          <button class="btn dark" id="bookBtn" disabled>Book and pay</button>
+          <div><div id="pick-c" class="mute" style="color:var(--mute)">No time picked yet</div><div class="price" id="spr-c"></div></div>
+          <button class="btn dark" id="bookBtn-c" data-book="c" disabled>Book and pay</button>
         </div>
       </div>
     </div>
     <div class="care">Sessions are not an emergency service. If you or someone else is in danger, call your local emergency number (1122 or 15 in Pakistan) right away.</div>
+  </div>
+</section>
+
+<section class="sessions band alt" id="research">
+  <div class="wrap">
+    <h2>Research &amp; Thesis Sessions</h2>
+    <p class="with">With <b>Dr. Ahsan Iqbal</b>, Psychotherapist and Researcher.</p>
+    <p class="mute">One-to-one guidance for students and researchers: topic and proposal, methodology, data analysis and write-up. Researcher members get one research session free each month.</p>
+    <div class="book">
+      <div class="stype" id="stype-r" data-g="r"></div>
+      <div class="cal">
+        <h3 id="calTitle-r">Choose a day</h3>
+        <div class="days" id="days-r"></div>
+        <div class="slots" id="slots-r"></div>
+        <div class="sum">
+          <div><div id="pick-r" class="mute" style="color:var(--mute)">No time picked yet</div><div class="price" id="spr-r"></div></div>
+          <button class="btn dark" id="bookBtn-r" data-book="r" disabled>Book and pay</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -465,12 +486,13 @@ const ITEMS=[
  {id:'clin',cat:'notes',name:'Clinical assessment & case formulation',d:'Interview structure, mental status exam and the 5 Ps formulation model.',p:799,lic:'own'}
 ];
 const SESS=[
- {id:'prop',name:'Proposal review',min:45,p:2500,d:'Feedback on your topic, aims, method and references.',research:1},
- {id:'thesis',name:'Thesis & data analysis help',min:60,p:3500,d:'SPSS, AMOS or R help, results chapter and interpretation.',research:1},
- {id:'sup',name:'Quick research call',min:30,p:1500,d:'A focused question on scales, sampling or write-up.',research:1},
- {id:'career',name:'Career counselling',min:50,p:2500,d:'Choosing a degree, specialisation or career path, plus CV and interview guidance.'},
- {id:'coun',name:'Counselling session',min:50,p:3000,d:'With a licensed counsellor, for stress, study or life concerns.'},
- {id:'ther',name:'Therapy session',min:50,p:4000,d:'With a licensed clinical psychologist.'}
+ {id:'prop',g:'r',name:'Proposal review',min:45,p:2500,d:'Feedback on your topic, aims, method and references.',research:1},
+ {id:'thesis',g:'r',name:'Thesis & data analysis help',min:60,p:3500,d:'SPSS, AMOS or R help, results chapter and interpretation.',research:1},
+ {id:'sup',g:'r',name:'Quick research call',min:30,p:1500,d:'A focused question on scales, sampling or write-up.',research:1},
+ {id:'ther',g:'c',name:'Psychotherapy session',min:50,p:4000,d:'Evidence-based therapy (CBT, ACT and more) for anxiety, depression, trauma and other concerns.'},
+ {id:'coun',g:'c',name:'Counselling session',min:50,p:3000,d:'Supportive counselling for stress, study, relationship or life concerns.'},
+ {id:'career',g:'c',name:'Career counselling',min:50,p:2500,d:'Choosing a degree, specialisation or career path, plus CV and interview guidance.'},
+ {id:'consult',g:'c',name:'Psychological consultation',min:30,p:2000,d:'Advice for parents, teachers or professionals about a mental health concern, or a second opinion.'}
 ];
 const PLANS=[
  {id:'free',name:'Free',p:0,d:'Try the basics',f:['60 free scales with online scoring','6 free note sets','APA 7 and statistics guides','Community Q&A'],disc:0},
@@ -484,7 +506,7 @@ let S;
 try{S=Object.assign({},def,JSON.parse(localStorage.getItem('psynest')||'{}'))}catch(e){S={...def}}
 if(!Array.isArray(S.orders))S.orders=[];
 const save=()=>{try{localStorage.setItem('psynest',JSON.stringify(S))}catch(e){}};
-let cur='PKR',per='m',cat='all',sel={s:'prop',day:null,time:null},pending=null;
+let cur='PKR',per='m',cat='all',SEL={r:{s:'prop',day:null,time:null},c:{s:'ther',day:null,time:null}},pending=null;
 
 const money=v=>v===0?'Free':cur==='PKR'?'PKR '+v.toLocaleString('en-US'):'$'+(Math.round(v/RATE*100)/100).toFixed(2).replace(/\.00$/,'');
 const plan=()=>PLANS.find(p=>p.id===S.plan)||PLANS[0];
@@ -508,8 +530,8 @@ function sessPrice(s){
  return Math.round(s.p*(1-pl.disc));
 }
 const monthKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
-function renderSess(){
- $('stype').innerHTML=SESS.map(s=>{const pr=sessPrice(s);return `<label><input type="radio" name="st" id="st-${s.id}" value="${s.id}" ${sel.s===s.id?'checked':''}><b>${s.name}</b><span>${pr<s.p?`<s style="opacity:.6">${money(s.p)}</s> `:''}${money(pr)}</span><small>${s.min} min · ${s.d}</small></label>`}).join('');
+function renderSess(){for(const g of ['r','c']){const sel=SEL[g];
+ $('stype-'+g).innerHTML=SESS.filter(s=>s.g===g).map(s=>{const pr=sessPrice(s);return `<label><input type="radio" name="st-${g}" id="st-${s.id}" value="${s.id}" ${sel.s===s.id?'checked':''}><b>${s.name}</b><span>${pr<s.p?`<s style="opacity:.6">${money(s.p)}</s> `:''}${money(pr)}</span><small>${s.min} min · ${s.d}</small></label>`}).join('')}
 }
 function days(){
  const out=[],d=new Date();d.setHours(0,0,0,0);
@@ -518,18 +540,18 @@ function days(){
 }
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const TIMES=['10:00','11:30','13:00','15:00','16:30','18:00','19:30','21:00'];
-function taken(k,t){let h=0;for(const c of k+t+sel.s)h=(h*31+c.charCodeAt(0))%97;return h<28||S.sess.some(x=>x.day===k&&x.time===t)}
-function renderCal(){
+function taken(k,t,sid){let h=0;for(const c of k+t+sid)h=(h*31+c.charCodeAt(0))%97;return h<28||S.sess.some(x=>x.day===k&&x.time===t)}
+function renderCal(){for(const g of ['r','c']){const sel=SEL[g];
  const ds=days();
  if(!sel.day)sel.day=key(ds.find(d=>d.getDay()!==0));
- $('days').innerHTML=ds.map(d=>{const k=key(d),sun=d.getDay()===0;return `<button class="day" data-day="${k}" aria-pressed="${k===sel.day}" ${sun?'disabled title="Closed on Sundays"':''}><span>${d.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-US',{month:'short'})}</span></button>`}).join('');
+ $('days-'+g).innerHTML=ds.map(d=>{const k=key(d),sun=d.getDay()===0;return `<button class="day" data-day="${k}" data-g="${g}" aria-pressed="${k===sel.day}" ${sun?'disabled title="Closed on Sundays"':''}><span>${d.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-US',{month:'short'})}</span></button>`}).join('');
  const dd=ds.find(d=>key(d)===sel.day);
- $('calTitle').textContent=dd.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'});
- $('slots').innerHTML=TIMES.map(t=>`<button class="slot" data-t="${t}" aria-pressed="${t===sel.time}" ${taken(sel.day,t)?'disabled aria-label="'+t+' booked"':''}>${t}</button>`).join('');
+ $('calTitle-'+g).textContent=dd.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'});
+ $('slots-'+g).innerHTML=TIMES.map(t=>`<button class="slot" data-t="${t}" data-g="${g}" aria-pressed="${t===sel.time}" ${taken(sel.day,t,sel.s)?'disabled aria-label="'+t+' booked"':''}>${t}</button>`).join('');
  const s=SESS.find(x=>x.id===sel.s);
- $('pick').textContent=sel.time?`${s.name}, ${dd.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})} at ${sel.time} (PKT)`:'Pick a time (Pakistan time)';
- $('spr').textContent=sel.time?money(sessPrice(s)):'';
- $('bookBtn').disabled=!sel.time;
+ $('pick-'+g).textContent=sel.time?`${s.name}, ${dd.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})} at ${sel.time} (PKT)`:'Pick a time (Pakistan time)';
+ $('spr-'+g).textContent=sel.time?money(sessPrice(s)):'';
+ $('bookBtn-'+g).disabled=!sel.time;}
 }
 function renderTiers(){
  $('tiers').innerHTML=PLANS.map(p=>{
@@ -588,15 +610,15 @@ function route(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;
  const d=b.dataset;
- if(d.sess){sel.s=d.sess;sel.time=null;renderSess();renderCal()}
+ if(d.sess){const g=SESS.find(x=>x.id===d.sess).g;SEL[g].s=d.sess;SEL[g].time=null;renderSess();renderCal()}
  else if(d.c){cat=d.c;renderTabs();renderItems()}
  else if(d.cat){cat=d.cat;renderTabs();renderItems()}
  else if(d.add){if(!S.cart.includes(d.add))S.cart.push(d.add);save();renderCart();renderItems();toast('Added to cart')}
  else if(d.rm){S.cart=S.cart.filter(x=>x!==d.rm);save();renderCart();renderItems()}
  else if(d.get){if(!S.lib.includes(d.get))S.lib.push(d.get);save();renderItems();renderAcct();toast('Added to your library')}
  else if(d.open){const i=ITEMS.find(x=>x.id===d.open);toast(`“${i.name}” download is being prepared. Please check back soon.`)}
- else if(d.day){sel.day=d.day;sel.time=null;renderCal()}
- else if(d.t){sel.time=d.t;renderCal()}
+ else if(d.day){SEL[d.g].day=d.day;SEL[d.g].time=null;renderCal()}
+ else if(d.t){SEL[d.g].time=d.t;renderCal()}
  else if(d.plan){
   const p=PLANS.find(x=>x.id===d.plan);
   if(!p.p){S.plan='free';save();all();toast('You are on the Free plan')}
@@ -605,7 +627,7 @@ document.addEventListener('click',e=>{
  else if(d.cancel){S.sess=S.sess.filter(x=>x.id!==d.cancel);save();renderAcct();renderCal();toast('Session cancelled')}
  else if(d.contact!==undefined){e.preventDefault();toast('Institution enquiries: a contact form goes here on the live site')}
 });
-$('stype').addEventListener('change',e=>{sel.s=e.target.value;sel.time=null;renderCal()});
+for(const g of ['r','c'])$('stype-'+g).addEventListener('change',e=>{SEL[g].s=e.target.value;SEL[g].time=null;renderCal()});
 $('q').addEventListener('input',renderItems);
 $('cartBtn').onclick=()=>openCart(true);
 $('closeCart').onclick=()=>openCart(false);
@@ -613,7 +635,7 @@ $('scrim').onclick=()=>{openCart(false);closeModal()};
 $('closeModal').onclick=closeModal;
 addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);closeModal()}});
 $('checkout').onclick=()=>{const its=S.cart.map(id=>ITEMS.find(i=>i.id===id));openModal({kind:'cart',title:'Checkout',lines:its.map(i=>[i.name,money(i.p)]),total:its.reduce((a,i)=>a+i.p,0)})};
-$('bookBtn').onclick=()=>{const s=SESS.find(x=>x.id===sel.s);const d=new Date(sel.day+'T00:00');openModal({kind:'sess',title:'Confirm your session',lines:[[s.name,s.min+' min'],['When',d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})+' at '+sel.time]],total:sessPrice(s)})};
+for(const g of ['r','c'])$('bookBtn-'+g).onclick=()=>{const sel=SEL[g];const s=SESS.find(x=>x.id===sel.s);const d=new Date(sel.day+'T00:00');openModal({kind:'sess',g,title:'Confirm your session',lines:[[s.name,s.min+' min'],['When',d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})+' at '+sel.time]],total:sessPrice(s)})};
 $('payForm').addEventListener('submit',e=>{
  e.preventDefault();if(!pending)return;
  const p=pending,paid=p.total>0,tid=$('pTid').value.trim();
@@ -626,7 +648,7 @@ $('payForm').addEventListener('submit',e=>{
  }else if(p.kind==='plan'){
   what=PLANS.find(x=>x.id===p.id).name+' membership ('+(per==='y'?'yearly':'monthly')+')';
  }else{
-  const s2=SESS.find(x=>x.id===sel.s);what=s2.name+', '+sel.day+' at '+sel.time;
+  const sel=SEL[p.g];const s2=SESS.find(x=>x.id===sel.s);what=s2.name+', '+sel.day+' at '+sel.time;
   if(!paid&&s2.research)S.freeUsed=monthKey();
   S.sess.push({id:Date.now().toString(36),name:s2.name,day:sel.day,time:sel.time,status:paid?'pending':'ok'});sel.time=null;
  }
