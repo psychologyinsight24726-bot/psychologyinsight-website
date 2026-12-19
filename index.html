@@ -64,6 +64,15 @@ nav{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padd
 .feat svg{flex:none}
 .feat p{color:var(--mute);margin:0}
 
+/* about */
+.about{background:var(--bg)}
+.aboutin{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.photo{width:100%;max-width:260px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--sun);background:var(--deep)}
+.photo svg,.photo img{width:100%;height:100%;display:block;object-fit:cover}
+.role{font:600 19px Sora,sans-serif;color:light-dark(#b06d00,var(--sun));margin-top:-.2em}
+.about .ctas{margin-top:8px}
+.with{color:#fff;font-size:17px;margin:-.2em 0 .6em}
+@media(max-width:700px){.aboutin{grid-template-columns:1fr;justify-items:start}.photo{max-width:180px}}
 /* store */
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -176,6 +185,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
     <a href="#store" data-cat="notes">Notes</a>
     <a href="#sessions">Sessions</a>
     <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
     <a href="#account">My account</a>
   </div>
   <div class="right"><button class="btn sun small" id="cartBtn" aria-label="Open cart">Cart <span id="cartCount">0</span></button></div>
@@ -265,6 +275,20 @@ footer a{display:block;padding:4px 0;text-decoration:none}
   </div>
 </section>
 
+<section class="band about" id="about">
+  <div class="wrap aboutin">
+    <div class="photo" id="drPhoto" role="img" aria-label="Photo of Dr. Ahsan Iqbal">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#0e3b43"/><circle cx="100" cy="82" r="38" fill="#2b6c75"/><path d="M30 186c8-44 132-44 140 0" fill="#2b6c75"/></svg>
+    </div>
+    <div>
+      <h2>Dr. Ahsan Iqbal</h2>
+      <p class="role">Psychotherapist and Researcher</p>
+      <p>PsychologyInsight is led by Dr. Ahsan Iqbal. He runs the counselling and therapy sessions himself, and guides students and researchers through proposals, theses and data analysis.</p>
+      <div class="ctas"><a class="btn dark" href="#sessions">Book a session with Dr. Iqbal</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="store">
   <div class="wrap">
     <h2>Tools, scales and notes</h2>
@@ -281,6 +305,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 <section class="sessions band" id="sessions">
   <div class="wrap">
     <h2>Book an online session</h2>
+    <p class="with">Sessions are with <b>Dr. Ahsan Iqbal</b>, Psychotherapist and Researcher.</p>
     <p class="mute">Pick a session, a day and a time. Members get 10–20% off, and Researcher members get one research session free each month.</p>
     <div class="book">
       <div class="stype" id="stype"></div>
@@ -335,7 +360,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 
 <footer class="band">
   <div class="wrap">
-    <div><h3>PsychologyInsight</h3><p>Research tools, notes and sessions for psychology students, researchers and practitioners.</p></div>
+    <div><h3>PsychologyInsight</h3><p>Research tools, notes and sessions for psychology students, researchers and practitioners. Founded by Dr. Ahsan Iqbal, Psychotherapist and Researcher.</p></div>
     <div><h3>Shop</h3><a href="free/index.html">Free scales &amp; notes</a><a href="#store">Tools &amp; scales</a><a href="#store" data-cat="notes">Notes</a><a href="#pricing">Plans</a></div>
     <div><h3>Sessions</h3><a href="#sessions">Research help</a><a href="#sessions">Counselling</a><a href="#sessions">Therapy</a></div>
     <div><h3>Policies</h3><p>Scales are sold only as scoring kits and guides; copyrighted tests are never resold. Therapy is provided by licensed professionals. Session content is confidential.</p></div>
