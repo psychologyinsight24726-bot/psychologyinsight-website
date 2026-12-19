@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PsychologyInsight</title>
+<meta name="claude:search" content="A working website prototype, branded PsychologyInsight, for a psychology platform where students, researchers and psychologists buy research tools, scale scoring kits and study notes, book thesis help or counselling and therapy sessions, and subscribe monthly. It has a store with cart, a session booking calendar, pricing tiers in rupees or dollars, an Easypaisa checkout and a member area. Deep teal and saffron look, like an online course marketplace or a clinic booking site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1d21);--ink:light-dark(#0d2226,#e8f1f0);--mute:light-dark(#4b6266,#9fb7b9);
+--deep:#0e3b43;--deep2:#0a2d33;--sun:#ffb547;--coral:#ff6f59;--mint:light-dark(#e3f1ee,#13343a);
+--card:light-dark(#ffffff,#10282d);--line:light-dark(#d9e6e4,#1f4148)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em}
+a{color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font-weight:600;text-decoration:none}
+.sun{background:var(--sun);color:#1e1606}
+.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.dark{background:var(--deep);color:#fff}
+.small{min-height:38px;padding:0 14px;font-size:14px}
+.mute{color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--deep2);color:#fff}
+nav{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Sora,sans-serif;text-decoration:none}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;color:#d5e8e6}
+.links a:hover{background:#ffffff14;color:#fff}
+#cartBtn{position:relative}
+#cartCount{background:var(--coral);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:2px}
+@media(max-width:820px){.links{order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}nav .right{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;color:#cfe3e1;max-width:34em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 26px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;color:#cfe3e1;font-size:14px}
+.facts b{display:block;font:600 22px Sora,sans-serif;color:var(--sun)}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:520px;margin:0 auto}}
+
+/* what's inside */
+.inside{background:var(--mint)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.feat h3{display:flex;align-items:center;gap:10px}
+.feat svg{flex:none}
+.feat p{color:var(--mute);margin:0}
+
+/* store */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:500}
+.tab[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+input[type=search],input[type=text],input[type=email],select{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+#q{flex:1 1 220px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.item .kind{font-size:13px;color:var(--mute)}
+.item p{font-size:15px;color:var(--mute);margin:0;flex:1}
+.lic{font-size:13px;padding:3px 10px;border-radius:999px;align-self:flex-start}
+.lic.ok{background:light-dark(#dff4e6,#163b27);color:light-dark(#1d5b35,#a8e2bd)}
+.lic.own{background:light-dark(#fff0d6,#3b2e12);color:light-dark(#7a4d00,#ffd48a)}
+.lic.ac{background:light-dark(#e6eefc,#1b2a45);color:light-dark(#22457e,#b3c9f2)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.price{font:600 18px Sora,sans-serif}
+.incl{font-size:13px;color:var(--mute)}
+
+/* sessions */
+.sessions{background:var(--deep2);color:#fff}
+.sessions .mute,.sessions .note{color:#a9c6c4}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+@media(max-width:820px){.book{grid-template-columns:1fr}}
+.stype{display:grid;gap:10px}
+.stype label{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:14px 16px;border-radius:14px;background:#ffffff0d;border:1.5px solid #ffffff1f;cursor:pointer}
+.stype input{accent-color:var(--sun);width:20px;height:20px}
+.stype label:has(input:checked){border-color:var(--sun);background:#ffb5471a}
+.stype small{grid-column:2/4;color:#a9c6c4;font-size:14px}
+.stype b{font-family:Sora,sans-serif}
+.cal{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:none;scroll-snap-align:start;width:64px;min-height:70px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;display:grid;place-items:center;line-height:1.2;padding:6px}
+.day b{font:600 20px Sora,sans-serif}
+.day[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.day:disabled{opacity:.4;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:16px 0}
+.slot{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:inherit;font-weight:500}
+.slot[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1e1606}
+.slot:disabled{text-decoration:line-through;opacity:.45;cursor:not-allowed}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.care{margin-top:22px;padding:14px 16px;border-radius:12px;background:#ff6f5926;border:1px solid #ff6f5966;font-size:14px;color:#ffe1db}
+
+/* pricing */
+.ptog{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 26px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:38px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:inherit;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;align-items:stretch}
+.tier{border:1.5px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.tier.pop{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tier.pop .mute{color:#b9d3d1}
+.tier .amt{font:700 34px Sora,sans-serif}
+.tier .amt small{font:500 15px Inter,sans-serif;opacity:.75}
+.tier ul{margin:0;padding-left:20px;flex:1;display:grid;gap:6px;font-size:15px}
+.flag{align-self:flex-start;background:var(--sun);color:#1e1606;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+
+/* account */
+#account{display:none}
+body.acct #site{display:none}
+body.acct #account{display:block}
+.acgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;margin-top:20px}
+@media(max-width:820px){.acgrid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h3{margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border:0}
+.empty{color:var(--mute);font-size:15px;padding:8px 0}
+
+/* footer */
+footer{background:var(--deep2);color:#cfe3e1;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+footer h3{color:#fff;font-size:16px}
+footer a{display:block;padding:4px 0;text-decoration:none}
+
+/* drawer + modal */
+.scrim{position:fixed;inset:0;background:#0008;z-index:40;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);color:var(--ink);z-index:50;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;padding:20px;gap:12px}
+.drawer.on{transform:none}
+.drawer .list{flex:1;overflow:auto}
+.x{background:transparent;border:0;color:inherit;min-width:44px;min-height:44px;font-size:24px;line-height:1}
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.box{background:var(--bg);color:var(--ink);border-radius:20px;padding:24px;width:min(480px,100%);max-height:92vh;overflow:auto;position:relative}
+.box form{display:grid;gap:12px}
+.box label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-weight:500;cursor:pointer}
+.pay label:has(input:checked){border-color:var(--deep);background:var(--mint)}
+.ep{border:1.5px solid #1fae5b;border-radius:12px;padding:14px;display:grid;gap:10px;background:light-dark(#effaf3,#10291b)}
+.ep ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.eph{color:light-dark(#137a3e,#7fdca5);font-family:Sora,sans-serif}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;background:light-dark(#fff0d6,#3b2e12);color:light-dark(#6b4300,#ffd48a);white-space:nowrap}
+.demo{background:light-dark(#fff0d6,#3b2e12);color:light-dark(#6b4300,#ffd48a);padding:10px 12px;border-radius:10px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;z-index:70;display:none;max-width:calc(100% - 32px)}
+.toast.on{display:block}
+</style>
+</head>
+<body>
+<header>
+<nav>
+  <a class="logo" href="#home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ffb547"/><path d="M8 18c3-7 11-7 14 0" stroke="#0a2d33" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="15" cy="11" r="3" fill="#0a2d33"/></svg>
+    PsychologyInsight
+  </a>
+  <div class="links">
+    <a href="free/index.html">Free library</a>
+    <a href="#store">Tools &amp; scales</a>
+    <a href="#store" data-cat="notes">Notes</a>
+    <a href="#sessions">Sessions</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#account">My account</a>
+  </div>
+  <div class="right"><button class="btn sun small" id="cartBtn" aria-label="Open cart">Cart <span id="cartCount">0</span></button></div>
+</nav>
+</header>
+
+<main id="site">
+<section class="hero band" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Research help, scales and sessions for psychology</h1>
+      <p class="lead">Free scales and notes, premium scoring kits and thesis templates for students, researchers and psychologists, plus one-to-one help with your proposal, your data analysis, or your own wellbeing.</p>
+      <div class="ctas">
+        <a class="btn sun" href="#pricing">Start a membership</a>
+        <a class="btn ghost" href="free/index.html">Browse free scales &amp; notes</a>
+      </div>
+      <div class="facts">
+        <span><b>16</b>free scales and notes</span>
+        <span><b>11</b>premium kits and templates</span>
+        <span><b>5</b>online session types</span>
+      </div>
+    </div>
+    <svg viewBox="0 0 560 420" role="img" aria-label="A researcher's desk with a laptop showing a bell curve, a rating-scale questionnaire, notes and a video session window">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a63"/><stop offset="1" stop-color="#123f46"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8f7"/><stop offset="1" stop-color="#d9e7e5"/></linearGradient>
+      </defs>
+      <circle cx="300" cy="190" r="170" fill="url(#g1)"/>
+      <circle cx="430" cy="80" r="34" fill="#ffb547" opacity=".9"/>
+      <!-- desk -->
+      <path d="M20 330 H540 L520 352 H40 Z" fill="#0a2d33"/>
+      <rect x="20" y="318" width="520" height="14" rx="4" fill="#2b6c75"/>
+      <!-- laptop -->
+      <ellipse cx="270" cy="322" rx="150" ry="8" fill="#06191c" opacity=".5"/>
+      <rect x="140" y="140" width="260" height="170" rx="12" fill="#0a2d33"/>
+      <rect x="152" y="152" width="236" height="146" rx="6" fill="url(#g2)"/>
+      <path d="M118 310 H422 L410 324 H130 Z" fill="#cfdedc"/>
+      <path d="M118 310 H422 L420 314 H120 Z" fill="#fff"/>
+      <!-- chart -->
+      <line x1="170" y1="276" x2="372" y2="276" stroke="#8fb0ad" stroke-width="2"/>
+      <path d="M172 274 C220 274 236 180 270 172 C304 180 320 274 368 274 Z" fill="#ffb547" opacity=".35"/>
+      <path d="M172 274 C220 274 236 180 270 172 C304 180 320 274 368 274" fill="none" stroke="#e08a12" stroke-width="3"/>
+      <line x1="270" y1="172" x2="270" y2="276" stroke="#0e3b43" stroke-dasharray="4 4" stroke-width="2"/>
+      <g fill="#0e3b43"><rect x="292" y="232" width="10" height="44" rx="2" opacity=".75"/><rect x="306" y="248" width="10" height="28" rx="2" opacity=".55"/><rect x="236" y="236" width="10" height="40" rx="2" opacity=".75"/><rect x="222" y="252" width="10" height="24" rx="2" opacity=".55"/></g>
+      <text x="170" y="172" font-family="Sora,sans-serif" font-size="13" fill="#0e3b43" font-weight="600">M = 3.42, SD = 0.81</text>
+      <!-- questionnaire card -->
+      <g transform="rotate(-7 470 250)">
+        <rect x="402" y="170" width="140" height="160" rx="10" fill="#0a2d33" opacity=".35" transform="translate(6 8)"/>
+        <rect x="402" y="170" width="140" height="160" rx="10" fill="#fff"/>
+        <rect x="416" y="186" width="80" height="8" rx="4" fill="#0e3b43"/>
+        <g fill="none" stroke="#8fb0ad" stroke-width="2">
+          <circle cx="424" cy="216" r="6"/><circle cx="446" cy="216" r="6"/><circle cx="468" cy="216" r="6"/><circle cx="490" cy="216" r="6"/><circle cx="512" cy="216" r="6"/>
+          <circle cx="424" cy="252" r="6"/><circle cx="446" cy="252" r="6"/><circle cx="468" cy="252" r="6"/><circle cx="490" cy="252" r="6"/><circle cx="512" cy="252" r="6"/>
+          <circle cx="424" cy="288" r="6"/><circle cx="446" cy="288" r="6"/><circle cx="468" cy="288" r="6"/><circle cx="490" cy="288" r="6"/><circle cx="512" cy="288" r="6"/>
+        </g>
+        <g fill="#ff6f59"><circle cx="468" cy="216" r="6"/><circle cx="490" cy="252" r="6"/><circle cx="446" cy="288" r="6"/></g>
+        <rect x="416" y="230" width="60" height="5" rx="2.5" fill="#cfdedc"/><rect x="416" y="266" width="70" height="5" rx="2.5" fill="#cfdedc"/><rect x="416" y="302" width="50" height="5" rx="2.5" fill="#cfdedc"/>
+        <text x="420" y="324" font-family="Inter,sans-serif" font-size="10" fill="#4b6266">1 · 2 · 3 · 4 · 5</text>
+      </g>
+      <!-- video session window -->
+      <rect x="40" y="70" width="150" height="110" rx="12" fill="#0a2d33" opacity=".4" transform="translate(6 8)"/>
+      <rect x="40" y="70" width="150" height="110" rx="12" fill="#f4f8f7"/>
+      <rect x="40" y="70" width="150" height="22" rx="12" fill="#ffb547"/><rect x="40" y="82" width="150" height="10" fill="#ffb547"/>
+      <circle cx="54" cy="81" r="4" fill="#0a2d33"/><circle cx="66" cy="81" r="4" fill="#0a2d33" opacity=".5"/>
+      <circle cx="115" cy="122" r="18" fill="#2b6c75"/>
+      <path d="M80 176 C82 150 148 150 150 176 Z" fill="#2b6c75"/>
+      <rect x="148" y="148" width="34" height="24" rx="5" fill="#0e3b43"/><circle cx="165" cy="157" r="5" fill="#ffb547"/><path d="M155 170 C156 163 174 163 175 170Z" fill="#ffb547"/>
+      <!-- notebook + mug -->
+      <g transform="rotate(5 80 290)">
+        <rect x="34" y="252" width="96" height="64" rx="6" fill="#ff6f59"/>
+        <rect x="40" y="256" width="86" height="56" rx="4" fill="#fff"/>
+        <g stroke="#cfdedc" stroke-width="2"><line x1="48" y1="270" x2="118" y2="270"/><line x1="48" y1="282" x2="118" y2="282"/><line x1="48" y1="294" x2="100" y2="294"/></g>
+      </g>
+      <path d="M454 290 h40 v28 a12 12 0 0 1 -12 12 h-16 a12 12 0 0 1 -12 -12z" fill="#ffb547"/>
+      <path d="M494 296 a10 10 0 0 1 0 20" stroke="#ffb547" stroke-width="5" fill="none"/>
+      <path d="M466 272 c-4 -8 6 -10 2 -18 M480 272 c-4 -8 6 -10 2 -18" stroke="#cfe3e1" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+    </svg>
+  </div>
+</section>
+
+<section class="inside band">
+  <div class="wrap grid4">
+    <div class="feat"><h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="4" fill="#0e3b43"/><path d="M8 17 V12 M13 17 V8 M18 17 V14" stroke="#ffb547" stroke-width="3" stroke-linecap="round"/></svg>Scales &amp; tools</h3><p>Free scale forms with scoring keys, plus premium Excel scorers and SPSS syntax.</p></div>
+    <div class="feat"><h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="2" width="16" height="22" rx="3" fill="#0e3b43"/><path d="M9 8 H17 M9 12 H17 M9 16 H14" stroke="#ffb547" stroke-width="2.4" stroke-linecap="round"/></svg>Proposal &amp; thesis</h3><p>APA 7 templates, literature matrices and one-to-one review of your chapters.</p></div>
+    <div class="feat"><h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 H22 V18 H12 L7 22 V18 H4 Z" fill="#0e3b43"/><circle cx="9" cy="11.5" r="1.6" fill="#ffb547"/><circle cx="13" cy="11.5" r="1.6" fill="#ffb547"/><circle cx="17" cy="11.5" r="1.6" fill="#ffb547"/></svg>Counselling &amp; therapy</h3><p>Online sessions with qualified, licensed counsellors and clinical psychologists.</p></div>
+    <div class="feat"><h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6 C7 4 11 4 13 6 V22 C11 20 7 20 3 22 Z" fill="#0e3b43"/><path d="M23 6 C19 4 15 4 13 6 V22 C15 20 19 20 23 22 Z" fill="#ffb547"/></svg>Study notes</h3><p>Exam-ready notes for BS, MS and MPhil courses, from research methods to clinical.</p></div>
+  </div>
+</section>
+
+<section class="band" id="store">
+  <div class="wrap">
+    <h2>Tools, scales and notes</h2>
+    <p class="mute">Every scale form and starter note marked Free is yours at no cost. Premium kits can be bought one at a time, or all of them come with a Scholar or Researcher plan.</p>
+    <div class="bar">
+      <div class="tabs" id="tabs"></div>
+      <input type="search" id="q" placeholder="Search, e.g. SPSS, DASS, proposal" aria-label="Search the store">
+    </div>
+    <div class="items" id="items"></div>
+    <p class="note" style="margin-top:14px">Licence tags show the terms of each underlying scale.</p>
+  </div>
+</section>
+
+<section class="sessions band" id="sessions">
+  <div class="wrap">
+    <h2>Book an online session</h2>
+    <p class="mute">Pick a session, a day and a time. Members get 10–20% off, and Researcher members get one research session free each month.</p>
+    <div class="book">
+      <div class="stype" id="stype"></div>
+      <div class="cal">
+        <h3 id="calTitle">Choose a day</h3>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <div class="sum">
+          <div><div id="pick" class="mute" style="color:var(--mute)">No time picked yet</div><div class="price" id="spr"></div></div>
+          <button class="btn dark" id="bookBtn" disabled>Book and pay</button>
+        </div>
+      </div>
+    </div>
+    <div class="care">Sessions are not an emergency service. If you or someone else is in danger, call your local emergency number (1122 or 15 in Pakistan) right away.</div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>Membership plans</h2>
+    <div class="ptog">
+      <div class="seg" id="cur"><button data-v="PKR" aria-pressed="true">PKR</button><button data-v="USD" aria-pressed="false">USD</button></div>
+      <div class="seg" id="per"><button data-v="m" aria-pressed="true">Monthly</button><button data-v="y" aria-pressed="false">Yearly, 2 months free</button></div>
+    </div>
+    <div class="tiers" id="tiers"></div>
+  </div>
+</section>
+</main>
+
+<main id="account" class="band">
+  <div class="wrap">
+    <a href="#home" class="btn ghost small">Back to site</a>
+    <h2 style="margin-top:18px" id="hello">My account</h2>
+    <p class="mute" id="planLine"></p>
+    <div class="acgrid">
+      <div class="panel">
+        <h3>Upcoming sessions</h3>
+        <div id="mySess"></div>
+        <h3 style="margin-top:20px">My orders</h3>
+        <div id="myOrd"></div>
+        <h3 style="margin-top:20px">Subscription</h3>
+        <div id="mySub"></div>
+      </div>
+      <div class="panel">
+        <h3>My library</h3>
+        <div id="myLib"></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">Your account details are saved in this browser. <button class="btn ghost small" id="reset">Clear</button></p>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><h3>PsychologyInsight</h3><p>Research tools, notes and sessions for psychology students, researchers and practitioners.</p></div>
+    <div><h3>Shop</h3><a href="free/index.html">Free scales &amp; notes</a><a href="#store">Tools &amp; scales</a><a href="#store" data-cat="notes">Notes</a><a href="#pricing">Plans</a></div>
+    <div><h3>Sessions</h3><a href="#sessions">Research help</a><a href="#sessions">Counselling</a><a href="#sessions">Therapy</a></div>
+    <div><h3>Policies</h3><p>Scales are sold only as scoring kits and guides; copyrighted tests are never resold. Therapy is provided by licensed professionals. Session content is confidential.</p></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="list" id="cartList"></div>
+  <div class="sum"><b>Total</b><span class="price" id="cartTotal"></span></div>
+  <button class="btn sun" id="checkout">Checkout</button>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <button class="x" id="closeModal" aria-label="Close" style="position:absolute;top:10px;right:10px">×</button>
+    <h3 id="mTitle">Checkout</h3>
+    <div id="mBody" style="margin:10px 0 14px"></div>
+    <form id="payForm">
+      <label>Full name<input type="text" id="pName" required autocomplete="name"></label>
+      <label>Email<input type="email" id="pEmail" required autocomplete="email"></label>
+      <label>WhatsApp number<input type="tel" id="pPhone" required autocomplete="tel" placeholder="03XX XXXXXXX" inputmode="tel"></label>
+      <div class="ep" id="epBox">
+        <b class="eph">Pay with Easypaisa</b>
+        <ol>
+          <li>Open the Easypaisa app (or dial *786#) and choose Send Money.</li>
+          <li>Send <b id="epAmt"></b> to <b id="epNum"></b><span id="epTitle"></span>. <button type="button" class="btn ghost small" id="copyNum">Copy number</button></li>
+          <li>Type the transaction ID (TID) from your confirmation SMS below.</li>
+        </ol>
+        <label>Easypaisa transaction ID (TID)<input type="text" id="pTid" inputmode="numeric" autocomplete="off" placeholder="e.g. 12345678901"></label>
+        <p class="note" style="margin:0">Order number <b id="epRef"></b>. We check every payment and confirm on WhatsApp, usually within a few hours.</p>
+      </div>
+      <p class="demo" id="epOff" hidden>Online payments open soon. Please check back shortly.</p>
+      <button class="btn sun" type="submit" id="payBtn">Pay</button>
+    </form>
+    <div id="done" hidden>
+      <p id="doneText"></p>
+      <a class="btn sun" id="waBtn" target="_blank" rel="noopener">Send confirmation on WhatsApp</a>
+      <p class="note" style="margin-top:10px">Sending the WhatsApp message helps us confirm your payment faster.</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ===== PAYMENT SETTINGS: fill these in =====
+const PAY={
+ easypaisa:'03097026388',      // Easypaisa account number, e.g. '03001234567'
+ title:'AHSAN IQBAL',          // Account title as it appears in Easypaisa, e.g. 'Ahsan Iqbal'
+ whatsapp:'923097026388'        // WhatsApp number with country code, no + or spaces, e.g. '923001234567'
+};
+// ============================================
+const RATE=280; // PKR per USD, for display
+const LIC={ok:['ok','Scale free to use'],ac:['ac','Scale free for academic use'],own:['own','Original PsychologyInsight material']};
+const CATS=[['all','All'],['free','Free'],['tools','Scales & tools'],['templates','Templates'],['notes','Notes']];
+const ITEMS=[
+ {id:'dass',cat:'tools',name:'DASS-21 scoring kit',d:'Excel auto-scorer, SPSS syntax, severity cut-offs and a results write-up example.',p:499,lic:'ok'},
+ {id:'phq',cat:'tools',name:'PHQ-9 depression scale',d:'Form, scoring key and severity bands. Free download.',p:0,lic:'ok'},
+ {id:'gad',cat:'tools',name:'GAD-7 anxiety scale',d:'Form, scoring key and cut-off scores. Free download.',p:0,lic:'ok'},
+ {id:'dassf',cat:'tools',name:'DASS-21 form',d:'The 21-item form with subscale key. The Excel scorer is a premium kit.',p:0,lic:'ok'},
+ {id:'ipipf',cat:'tools',name:'IPIP Big Five, 50 items',d:'Items and scoring key for all five traits.',p:0,lic:'ok'},
+ {id:'rsesf',cat:'tools',name:'Rosenberg Self-Esteem Scale',d:'10 items with reverse-scoring key.',p:0,lic:'ok'},
+ {id:'swls',cat:'tools',name:'Satisfaction With Life Scale',d:'5 items, scoring and interpretation bands.',p:0,lic:'ok'},
+ {id:'gse',cat:'tools',name:'General Self-Efficacy Scale',d:'10 items with scoring guide.',p:0,lic:'ok'},
+ {id:'k10',cat:'tools',name:'Kessler Distress Scale (K10)',d:'10 items with distress level bands.',p:0,lic:'ok'},
+ {id:'audit',cat:'tools',name:'AUDIT alcohol use test (WHO)',d:'10 items, scoring and risk zones.',p:0,lic:'ok'},
+ {id:'pssf',cat:'tools',name:'Perceived Stress Scale (PSS-10)',d:'10 items with reverse-scoring key, for academic use.',p:0,lic:'ac'},
+ {id:'ipip',cat:'tools',name:'IPIP Big Five (50 items) kit',d:'Item list, reverse-scoring key, SPSS syntax and reliability check steps.',p:399,lic:'ok'},
+ {id:'rses',cat:'tools',name:'Self-esteem & stress scoring sheets',d:'Rosenberg Self-Esteem and Perceived Stress Scale scorers with norms tables.',p:299,lic:'ac'},
+ {id:'valid',cat:'tools',name:'Scale translation & validation guide',d:'Back-translation, expert review, EFA and CFA steps, with reporting tables.',p:1199,lic:'own'},
+ {id:'prop',cat:'templates',name:'Thesis proposal template (APA 7)',d:'Section-by-section template with prompts, sample aims and a timeline sheet.',p:799,lic:'own'},
+ {id:'lit',cat:'templates',name:'Literature review matrix',d:'Excel matrix to log studies, samples, measures and findings, with filters.',p:349,lic:'own'},
+ {id:'eth',cat:'templates',name:'Consent & ethics forms bundle',d:'Informed consent, debrief and ethics committee application templates.',p:399,lic:'own'},
+ {id:'intro',cat:'notes',name:'Introduction to psychology notes',d:'Schools of thought, biology of behaviour, learning and memory basics.',p:0,lic:'own'},
+ {id:'rmb',cat:'notes',name:'Research methods: the basics',d:'Variables, hypotheses, sampling and designs in plain language.',p:0,lic:'own'},
+ {id:'apa',cat:'notes',name:'APA 7 referencing quick guide',d:'In-text citations and reference list examples for every common source.',p:0,lic:'own'},
+ {id:'ethb',cat:'notes',name:'Research ethics in brief',d:'Consent, confidentiality, debriefing and working with vulnerable groups.',p:0,lic:'own'},
+ {id:'thq',cat:'notes',name:'Choosing a thesis topic',d:'How to find a gap, narrow a topic and write a research question.',p:0,lic:'own'},
+ {id:'stat',cat:'notes',name:'Which statistical test? cheat sheet',d:'A decision guide from research question to the right test.',p:0,lic:'own'},
+ {id:'spss',cat:'notes',name:'SPSS made simple: t-test to regression',d:'Step-by-step notes with screenshots, output reading and APA write-ups.',p:999,lic:'own'},
+ {id:'rm',cat:'notes',name:'Research methods notes',d:'Designs, sampling, validity, reliability and ethics for BS and MS courses.',p:699,lic:'own'},
+ {id:'dev',cat:'notes',name:'Developmental psychology notes',d:'Piaget to Erikson, attachment and adolescence, with past-paper questions.',p:599,lic:'own'},
+ {id:'clin',cat:'notes',name:'Clinical assessment & case formulation',d:'Interview structure, mental status exam and the 5 Ps formulation model.',p:799,lic:'own'}
+];
+const SESS=[
+ {id:'prop',name:'Proposal review',min:45,p:2500,d:'Feedback on your topic, aims, method and references.',research:1},
+ {id:'thesis',name:'Thesis & data analysis help',min:60,p:3500,d:'SPSS, AMOS or R help, results chapter and interpretation.',research:1},
+ {id:'sup',name:'Quick research call',min:30,p:1500,d:'A focused question on scales, sampling or write-up.',research:1},
+ {id:'coun',name:'Counselling session',min:50,p:3000,d:'With a licensed counsellor, for stress, study or life concerns.'},
+ {id:'ther',name:'Therapy session',min:50,p:4000,d:'With a licensed clinical psychologist.'}
+];
+const PLANS=[
+ {id:'free',name:'Free',p:0,d:'Try the basics',f:['10 free scales with scoring keys','6 free note sets','APA 7 and statistics guides','Community Q&A'],disc:0},
+ {id:'scholar',name:'Scholar',p:1499,d:'For students writing a thesis',f:['All notes and templates','All scoring kits','New material each month','10% off every session'],disc:.1,pop:1},
+ {id:'res',name:'Researcher',p:3999,d:'For MPhil, PhD and practitioners',f:['Everything in Scholar','One research session free each month','Written proposal feedback','20% off every session','Priority booking'],disc:.2},
+ {id:'inst',name:'Institution',p:null,d:'For departments and clinics',f:['Seats for students and staff','Workshops and training','Invoice billing','Usage reports'],disc:.2}
+];
+
+const def={cart:[],lib:[],sess:[],orders:[],plan:'free',name:'',freeUsed:''};
+let S;
+try{S=Object.assign({},def,JSON.parse(localStorage.getItem('psynest')||'{}'))}catch(e){S={...def}}
+if(!Array.isArray(S.orders))S.orders=[];
+const save=()=>{try{localStorage.setItem('psynest',JSON.stringify(S))}catch(e){}};
+let cur='PKR',per='m',cat='all',sel={s:'prop',day:null,time:null},pending=null;
+
+const money=v=>v===0?'Free':cur==='PKR'?'PKR '+v.toLocaleString('en-US'):'$'+(Math.round(v/RATE*100)/100).toFixed(2).replace(/\.00$/,'');
+const plan=()=>PLANS.find(p=>p.id===S.plan)||PLANS[0];
+const member=()=>S.plan==='scholar'||S.plan==='res'||S.plan==='inst';
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)};
+
+function renderTabs(){$('tabs').innerHTML=CATS.map(([v,l])=>`<button class="tab" data-c="${v}" aria-pressed="${v===cat}">${l}</button>`).join('')}
+function renderItems(){
+ const q=$('q').value.trim().toLowerCase();
+ const list=ITEMS.filter(i=>(cat==='all'||i.cat===cat||cat==='free'&&i.p===0)&&(!q||(i.name+' '+i.d).toLowerCase().includes(q)));
+ $('items').innerHTML=list.length?list.map(i=>{
+  const owned=S.lib.includes(i.id),inCart=S.cart.includes(i.id),incl=member()||i.p===0;
+  const [lc,lt]=LIC[i.lic];
+  return `<article class="item"><span class="kind">${CATS.find(c=>c[0]===i.cat)[1]}</span><h3>${i.name}</h3><p>${i.d}</p><span class="lic ${lc}">${lt}</span>
+  <div class="buy"><div><div class="price">${money(i.p)}</div>${i.p&&!member()?'<div class="incl">Included in Scholar</div>':''}</div>
+  ${i.p===0?`<a class="btn dark small" href="free/${i.id}.html">Open free</a>`:owned||incl&&member()?`<button class="btn ghost small" data-open="${i.id}">Open</button>`:`<button class="btn ${inCart?'ghost':'dark'} small" data-add="${i.id}">${inCart?'In cart':'Add to cart'}</button>`}</div></article>`}).join(''):'<p class="mute">Nothing matches that search.</p>';
+}
+function sessPrice(s){
+ const pl=plan();
+ if(s.research&&S.plan==='res'&&S.freeUsed!==monthKey())return 0;
+ return Math.round(s.p*(1-pl.disc));
+}
+const monthKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
+function renderSess(){
+ $('stype').innerHTML=SESS.map(s=>{const pr=sessPrice(s);return `<label><input type="radio" name="st" id="st-${s.id}" value="${s.id}" ${sel.s===s.id?'checked':''}><b>${s.name}</b><span>${pr<s.p?`<s style="opacity:.6">${money(s.p)}</s> `:''}${money(pr)}</span><small>${s.min} min · ${s.d}</small></label>`}).join('');
+}
+function days(){
+ const out=[],d=new Date();d.setHours(0,0,0,0);
+ for(let i=1;i<=14;i++){const x=new Date(d);x.setDate(d.getDate()+i);out.push(x)}
+ return out;
+}
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TIMES=['10:00','11:30','13:00','15:00','16:30','18:00','19:30','21:00'];
+function taken(k,t){let h=0;for(const c of k+t+sel.s)h=(h*31+c.charCodeAt(0))%97;return h<28||S.sess.some(x=>x.day===k&&x.time===t)}
+function renderCal(){
+ const ds=days();
+ if(!sel.day)sel.day=key(ds.find(d=>d.getDay()!==0));
+ $('days').innerHTML=ds.map(d=>{const k=key(d),sun=d.getDay()===0;return `<button class="day" data-day="${k}" aria-pressed="${k===sel.day}" ${sun?'disabled title="Closed on Sundays"':''}><span>${d.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-US',{month:'short'})}</span></button>`}).join('');
+ const dd=ds.find(d=>key(d)===sel.day);
+ $('calTitle').textContent=dd.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'});
+ $('slots').innerHTML=TIMES.map(t=>`<button class="slot" data-t="${t}" aria-pressed="${t===sel.time}" ${taken(sel.day,t)?'disabled aria-label="'+t+' booked"':''}>${t}</button>`).join('');
+ const s=SESS.find(x=>x.id===sel.s);
+ $('pick').textContent=sel.time?`${s.name}, ${dd.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})} at ${sel.time} (PKT)`:'Pick a time (Pakistan time)';
+ $('spr').textContent=sel.time?money(sessPrice(s)):'';
+ $('bookBtn').disabled=!sel.time;
+}
+function renderTiers(){
+ $('tiers').innerHTML=PLANS.map(p=>{
+  const v=p.p===null?null:per==='y'?p.p*10:p.p;
+  const amt=v===null?'Custom':v===0?money(0):money(v)+`<small> / ${per==='y'?'year':'month'}</small>`;
+  const isCur=S.plan===p.id;
+  const btn=p.p===null?`<a class="btn ${p.pop?'sun':'dark'}" href="#footer-contact" data-contact>Talk to us</a>`:isCur?`<button class="btn ghost" disabled>Your plan</button>`:`<button class="btn ${p.pop?'sun':'dark'}" data-plan="${p.id}">${p.p===0?'Switch to Free':'Choose '+p.name}</button>`;
+  return `<div class="tier ${p.pop?'pop':''}">${p.pop?'<span class="flag">Most popular</span>':''}<h3>${p.name}</h3><div class="mute">${p.d}</div><div class="amt">${amt}</div><ul>${p.f.map(f=>`<li>${f}</li>`).join('')}</ul>${btn}</div>`}).join('');
+}
+function renderCart(){
+ $('cartCount').textContent=S.cart.length;
+ const its=S.cart.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);
+ $('cartList').innerHTML=its.length?its.map(i=>`<div class="row"><span>${i.name}<br><span class="note">${money(i.p)}</span></span><button class="btn ghost small" data-rm="${i.id}">Remove</button></div>`).join(''):'<p class="empty">Your cart is empty.</p>';
+ $('cartTotal').textContent=money(its.reduce((a,i)=>a+i.p,0));
+ $('checkout').disabled=!its.length;
+}
+function renderAcct(){
+ const pl=plan();
+ $('hello').textContent=S.name?`Welcome back, ${S.name.split(' ')[0]}`:'My account';
+ $('planLine').textContent=`${pl.name} plan`+(member()?' · all notes, templates and kits unlocked':' · upgrade to unlock every note and kit');
+ const up=S.sess.slice().sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time));
+ $('mySess').innerHTML=up.length?up.map(x=>{const d=new Date(x.day+'T00:00');return `<div class="row"><span><b>${esc(x.name)}</b><br><span class="note">${d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})} at ${esc(x.time)} · ${x.status==='pending'?'awaiting payment check':'video link sent by email'}</span></span><button class="btn ghost small" data-cancel="${esc(x.id)}">Cancel</button></div>`}).join(''):'<p class="empty">No sessions booked. <a href="#sessions">Book one</a>.</p>';
+ $('myOrd').innerHTML=S.orders.length?S.orders.map(o=>`<div class="row"><span><b>${esc(o.ref)}</b> · PKR ${esc(o.total.toLocaleString('en-US'))}<br><span class="note">${esc(o.what)}</span></span><span class="badge">${esc(o.status)}</span></div>`).join(''):'<p class="empty">No orders yet.</p>';
+ $('mySub').innerHTML=`<div class="row"><span>${pl.name}</span><span>${pl.p?money(pl.p)+' / month':'Free'}</span></div>`+(member()?'<button class="btn ghost small" data-plan="free" style="margin-top:8px">Cancel membership</button>':'<a class="btn sun small" href="#pricing" style="margin-top:8px">Upgrade</a>');
+ const libIds=member()?ITEMS.map(i=>i.id):S.lib.filter(id=>ITEMS.some(i=>i.id===id));
+ $('myLib').innerHTML=libIds.length?libIds.map(id=>{const i=ITEMS.find(x=>x.id===id);return `<div class="row"><span><b>${i.name}</b><br><span class="note">${CATS.find(c=>c[0]===i.cat)[1]}${member()&&!S.lib.includes(id)?' · with membership':''}</span></span><button class="btn dark small" data-open="${i.id}">Open</button></div>`}).join(''):'<p class="empty">Nothing here yet. Free items and purchases appear here.</p>';
+}
+function all(){renderTabs();renderItems();renderSess();renderCal();renderTiers();renderCart();renderAcct()}
+
+function openCart(on){$('drawer').classList.toggle('on',on);$('scrim').classList.toggle('on',on)}
+function openModal(p){
+ pending=p;openCart(false);
+ p.ref='PI-'+Date.now().toString(36).toUpperCase().slice(-6);
+ $('mTitle').textContent=p.title;
+ $('mBody').innerHTML=p.lines.map(([a,b])=>`<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')+`<div class="row"><span>Total</span><b class="price">${esc('PKR '+p.total.toLocaleString('en-US'))}</b></div>`;
+ const paid=p.total>0,ready=!!PAY.easypaisa;
+ $('epBox').hidden=!paid||!ready;$('epOff').hidden=!paid||ready;
+ $('pTid').required=paid&&ready;
+ $('epAmt').textContent='PKR '+p.total.toLocaleString('en-US');
+ $('epNum').textContent=PAY.easypaisa;
+ $('epTitle').textContent=PAY.title?' ('+PAY.title+')':'';
+ $('epRef').textContent=p.ref;
+ $('payBtn').textContent=paid?'I have paid, submit order':'Confirm';
+ $('payBtn').disabled=paid&&!ready;
+ $('payForm').hidden=false;$('done').hidden=true;
+ if(S.name)$('pName').value=S.name;
+ $('modal').classList.add('on');$('scrim').classList.add('on');$('pName').focus();
+}
+function closeModal(){$('modal').classList.remove('on');$('scrim').classList.remove('on');pending=null}
+function route(){
+ const h=location.hash.slice(1);
+ document.body.classList.toggle('acct',h==='account');
+ if(h==='account'){renderAcct();scrollTo(0,0)}
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;
+ const d=b.dataset;
+ if(d.c){cat=d.c;renderTabs();renderItems()}
+ else if(d.cat){cat=d.cat;renderTabs();renderItems()}
+ else if(d.add){if(!S.cart.includes(d.add))S.cart.push(d.add);save();renderCart();renderItems();toast('Added to cart')}
+ else if(d.rm){S.cart=S.cart.filter(x=>x!==d.rm);save();renderCart();renderItems()}
+ else if(d.get){if(!S.lib.includes(d.get))S.lib.push(d.get);save();renderItems();renderAcct();toast('Added to your library')}
+ else if(d.open){const i=ITEMS.find(x=>x.id===d.open);toast(`“${i.name}” download is being prepared. Please check back soon.`)}
+ else if(d.day){sel.day=d.day;sel.time=null;renderCal()}
+ else if(d.t){sel.time=d.t;renderCal()}
+ else if(d.plan){
+  const p=PLANS.find(x=>x.id===d.plan);
+  if(!p.p){S.plan='free';save();all();toast('You are on the Free plan')}
+  else{const v=per==='y'?p.p*10:p.p;openModal({kind:'plan',id:p.id,title:'Start '+p.name+' membership',lines:[[p.name+' plan',per==='y'?'Yearly':'Monthly']],total:v})}
+ }
+ else if(d.cancel){S.sess=S.sess.filter(x=>x.id!==d.cancel);save();renderAcct();renderCal();toast('Session cancelled')}
+ else if(d.contact!==undefined){e.preventDefault();toast('Institution enquiries: a contact form goes here on the live site')}
+});
+$('stype').addEventListener('change',e=>{sel.s=e.target.value;sel.time=null;renderCal()});
+$('q').addEventListener('input',renderItems);
+$('cartBtn').onclick=()=>openCart(true);
+$('closeCart').onclick=()=>openCart(false);
+$('scrim').onclick=()=>{openCart(false);closeModal()};
+$('closeModal').onclick=closeModal;
+addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);closeModal()}});
+$('checkout').onclick=()=>{const its=S.cart.map(id=>ITEMS.find(i=>i.id===id));openModal({kind:'cart',title:'Checkout',lines:its.map(i=>[i.name,money(i.p)]),total:its.reduce((a,i)=>a+i.p,0)})};
+$('bookBtn').onclick=()=>{const s=SESS.find(x=>x.id===sel.s);const d=new Date(sel.day+'T00:00');openModal({kind:'sess',title:'Confirm your session',lines:[[s.name,s.min+' min'],['When',d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})+' at '+sel.time]],total:sessPrice(s)})};
+$('payForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!pending)return;
+ const p=pending,paid=p.total>0,tid=$('pTid').value.trim();
+ if(paid&&!/^[0-9A-Za-z]{6,20}$/.test(tid)){toast('Please enter the transaction ID from your Easypaisa SMS');$('pTid').focus();return}
+ S.name=$('pName').value.trim();
+ const email=$('pEmail').value.trim(),phone=$('pPhone').value.trim();
+ let what;
+ if(p.kind==='cart'){
+  const its=S.cart.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);what=its.map(i=>i.name).join(', ');S.cart=[];
+ }else if(p.kind==='plan'){
+  what=PLANS.find(x=>x.id===p.id).name+' membership ('+(per==='y'?'yearly':'monthly')+')';
+ }else{
+  const s2=SESS.find(x=>x.id===sel.s);what=s2.name+', '+sel.day+' at '+sel.time;
+  if(!paid&&s2.research)S.freeUsed=monthKey();
+  S.sess.push({id:Date.now().toString(36),name:s2.name,day:sel.day,time:sel.time,status:paid?'pending':'ok'});sel.time=null;
+ }
+ if(!paid&&p.kind==='plan')S.plan=p.id;
+ S.orders.unshift({ref:p.ref,what,total:p.total,tid,at:new Date().toLocaleString('en-GB'),status:paid?'Awaiting payment check':'Confirmed'});
+ save();all();
+ $('payForm').reset();$('payForm').hidden=true;$('done').hidden=false;
+ $('mTitle').textContent=paid?'Order received':'Confirmed';
+ $('mBody').innerHTML='';
+ $('doneText').textContent=paid?`Thank you, ${S.name.split(' ')[0]}. Order ${p.ref} for PKR ${p.total.toLocaleString('en-US')} is waiting for us to check your Easypaisa payment (TID ${tid}). Your files, membership access or session link will be sent to ${email} and on WhatsApp once it is confirmed.`:`Your order ${p.ref} is confirmed. Details will be sent to ${email}.`;
+ const msg=`Assalam o Alaikum. Order ${p.ref}\n${what}\nAmount: PKR ${p.total.toLocaleString('en-US')}\nEasypaisa TID: ${tid||'-'}\nName: ${S.name}\nEmail: ${email}\nPhone: ${phone}`;
+ const wa=$('waBtn');wa.hidden=!PAY.whatsapp;wa.href='https://wa.me/'+PAY.whatsapp+'?text='+encodeURIComponent(msg);
+ pending=null;
+});
+$('copyNum').onclick=()=>{navigator.clipboard?.writeText(PAY.easypaisa).then(()=>toast('Number copied'),()=>toast(PAY.easypaisa))};
+$('reset').onclick=()=>{S={...def,cart:[],lib:[],sess:[],orders:[]};save();all();toast('Cleared')};
+for(const [id,setter] of [['cur',v=>cur=v],['per',v=>per=v]]){
+ $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setter(b.dataset.v);[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));all()});
+}
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#items',ITEMS.map(i=>({Item:i.name,Category:i.cat,Description:i.d,Price:money(i.p),Licence:LIC[i.lic][1]}))));
+all();route();
+}
+</script>
+</body>
+</html>

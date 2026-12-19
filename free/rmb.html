@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research methods: the basics | PsychologyInsight</title>
+<meta name="description" content="The core ideas you need before designing any psychology study: variables, hypotheses, sampling, research designs, reliability and validity, explained in pl">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d21);--ink:light-dark(#0d2226,#e8f1f0);--mute:light-dark(#4b6266,#9fb7b9);--deep:#0e3b43;--deep2:#0a2d33;--sun:#ffb547;--line:light-dark(#d9e6e4,#1f4148);--mint:light-dark(#e3f1ee,#13343a);--card:light-dark(#fff,#10282d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.12}
+h1{font-size:clamp(30px,4.5vw,44px);margin:.2em 0 .3em}
+h2{font-size:24px;margin:1.6em 0 .5em}
+h3{font-size:18px;margin:1.2em 0 .4em}
+a{color:inherit}
+header{background:var(--deep2);color:#fff}
+header .in{max-width:900px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px Sora,sans-serif;text-decoration:none}
+header nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+header nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:#d5e8e6;font-size:15px}
+.hero{background:var(--deep);color:#fff}
+.hero .in,main{max-width:900px;margin:0 auto;padding:28px max(4vw,16px)}
+.hero p{color:#cfe3e1;max-width:46em;margin:0}
+.tag{display:inline-block;font-size:13px;background:var(--sun);color:#1e1606;padding:3px 10px;border-radius:999px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.sun{background:var(--sun);color:#1e1606}.dark{background:var(--deep);color:#fff}.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.box{background:var(--mint);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+.warn{background:light-dark(#ffe9e5,#3a1a15);border:1px solid #ff6f5966}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--mint);font-weight:600}
+.scroll{overflow-x:auto}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--card)}
+.q p{margin:0 0 10px;font-weight:500}
+.q .n{color:var(--mute);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:15px;flex:1 1 150px}
+.opts input{accent-color:var(--deep);width:18px;height:18px;flex:none}
+.opts label:has(input:checked){border-color:var(--deep);background:var(--mint)}
+.q.miss{border-color:#ff6f59}
+#result{display:none;border:2px solid var(--deep);border-radius:16px;padding:18px;margin:20px 0}
+#result .big{font:700 34px Sora,sans-serif}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--sun)}
+.ref{padding-left:2em;text-indent:-2em}
+ol.steps{padding-left:22px}ol.steps li{margin:4px 0}
+.note{font-size:13px;color:var(--mute)}
+footer{background:var(--deep2);color:#cfe3e1;font-size:14px;margin-top:40px}
+footer .in{max-width:900px;margin:0 auto;padding:22px max(4vw,16px)}
+.r{font-size:12px;color:var(--mute);font-weight:600}
+@media print{header nav,.tools,.noprint,footer,#result button{display:none!important}.hero{background:none;color:#000}.hero p{color:#000}body{background:#fff;color:#000;font-size:12pt}.q{break-inside:avoid;border-color:#999}.opts label{border-color:#999;padding:4px 8px}a{text-decoration:none}}
+</style></head><body>
+<header><div class="in"><a class="logo" href="../index.html"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ffb547"/><path d="M8 18c3-7 11-7 14 0" stroke="#0a2d33" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="15" cy="11" r="3" fill="#0a2d33"/></svg> PsychologyInsight</a><nav><a href="index.html">Free library</a><a href="../index.html#store">Store</a><a href="../index.html#sessions">Sessions</a><a href="../index.html#pricing">Pricing</a></nav></div></header>
+<section class="hero"><div class="in"><span class="tag">Free notes</span><h1>Research methods: the basics</h1><p>The core ideas you need before designing any psychology study: variables, hypotheses, sampling, research designs, reliability and validity, explained in plain language.</p><div class="tools"><button class="btn sun" id="printBtn" type="button">Print or save as PDF</button></div></div></section>
+<main>
+<h2>The research process</h2>
+<ol class="steps"><li>Identify a problem and review the literature</li><li>State the research question and hypotheses</li><li>Choose a design and sample</li><li>Select or develop measures</li><li>Get ethical approval and collect data</li><li>Analyse the data</li><li>Interpret, report and share the findings</li></ol>
+
+<h2>Variables</h2>
+<ul>
+<li><b>Independent variable (IV):</b> what the researcher manipulates or groups by, such as a type of therapy or gender.</li>
+<li><b>Dependent variable (DV):</b> the outcome that is measured, such as an anxiety score.</li>
+<li><b>Extraneous or confounding variable:</b> anything else that could affect the DV, such as age or time of day.</li>
+<li><b>Mediator:</b> explains <i>how</i> the IV affects the DV. For example, stress leads to poor sleep, which leads to low mood.</li>
+<li><b>Moderator:</b> changes the <i>strength</i> of a relationship. For example, social support weakens the link between stress and depression.</li>
+</ul>
+<p><b>Operational definition:</b> state exactly how a variable is measured. For example, "depression = total score on the PHQ-9".</p>
+
+<h2>Levels of measurement</h2>
+<div class="scroll"><table><thead><tr><th>Level</th><th>Property</th><th>Example</th></tr></thead><tbody>
+<tr><td>Nominal</td><td>Categories only</td><td>Gender, marital status</td></tr>
+<tr><td>Ordinal</td><td>Ordered categories</td><td>Socioeconomic class, ranks</td></tr>
+<tr><td>Interval</td><td>Equal intervals, no true zero</td><td>Temperature in °C, scale scores (by convention)</td></tr>
+<tr><td>Ratio</td><td>Equal intervals and a true zero</td><td>Age, reaction time, income</td></tr>
+</tbody></table></div>
+
+<h2>Hypotheses</h2>
+<p>A hypothesis is a testable prediction. The <b>null hypothesis (H0)</b> says there is no effect or relationship. The <b>alternative hypothesis (H1)</b> says there is one. A <b>directional</b> hypothesis predicts the direction, for example "Students with high self-esteem will report <i>lower</i> stress". A <b>non-directional</b> hypothesis does not.</p>
+<p><b>Type I error:</b> rejecting a true null (a false positive), with probability α, usually .05. <b>Type II error:</b> missing a real effect (a false negative). Statistical power (1 − β) should be at least .80. Use G*Power to work out the sample size you need.</p>
+
+<h2>Sampling</h2>
+<div class="scroll"><table><thead><tr><th>Probability (can generalise)</th><th>Non-probability (common in theses)</th></tr></thead><tbody>
+<tr><td><b>Simple random:</b> everyone has an equal chance</td><td><b>Convenience:</b> whoever is easy to reach</td></tr>
+<tr><td><b>Stratified:</b> random within subgroups, such as by gender</td><td><b>Purposive:</b> chosen for a characteristic</td></tr>
+<tr><td><b>Cluster:</b> randomly select whole groups, such as colleges</td><td><b>Snowball:</b> participants recruit others, useful for hidden groups</td></tr>
+<tr><td><b>Systematic:</b> every kth person on a list</td><td><b>Quota:</b> fill set numbers per subgroup</td></tr>
+</tbody></table></div>
+<p>Always state inclusion and exclusion criteria and justify your sample size.</p>
+
+<h2>Research designs</h2>
+<ul>
+<li><b>Experimental:</b> random assignment to conditions plus manipulation of the IV. The only design that shows cause and effect.</li>
+<li><b>Quasi-experimental:</b> compares existing groups without random assignment.</li>
+<li><b>Correlational:</b> measures how variables relate. Correlation does not prove causation.</li>
+<li><b>Cross-sectional survey:</b> one point in time. The most common design in BS and MS theses.</li>
+<li><b>Longitudinal:</b> the same people followed over time.</li>
+<li><b>Qualitative:</b> interviews or focus groups, analysed by thematic analysis, IPA or grounded theory.</li>
+<li><b>Mixed methods:</b> combines quantitative and qualitative data.</li>
+</ul>
+<p>Within an experiment, a <b>between-subjects</b> design gives each person one condition. A <b>within-subjects</b> design gives each person all conditions. Counterbalance the order to control practice effects.</p>
+
+<h2>Reliability and validity</h2>
+<p><b>Reliability</b> means consistency. Main types: <b>internal consistency</b> (Cronbach's α of .70 or above is usually acceptable), <b>test–retest</b> and <b>inter-rater</b> reliability.</p>
+<p><b>Validity</b> means measuring what you claim to measure.</p>
+<ul>
+<li><b>Content validity:</b> the items cover the whole concept.</li>
+<li><b>Construct validity:</b> the measure behaves as theory predicts. <b>Convergent</b> validity means it relates to similar measures, and <b>discriminant</b> validity means it doesn't relate to unrelated ones.</li>
+<li><b>Criterion validity:</b> it predicts an outcome, either now (concurrent) or later (predictive).</li>
+<li><b>Internal validity:</b> confidence that the IV caused the change in the DV.</li>
+<li><b>External validity:</b> how far the results generalise to other people and settings.</li>
+</ul>
+<p>A measure can be reliable without being valid, but it cannot be valid without being reliable.</p>
+
+<h2>Quick revision questions</h2>
+<ol><li>Write an operational definition of "academic stress".</li><li>How does a mediator differ from a moderator?</li><li>Why can't a correlational study show causation?</li><li>Which sampling method would you use for a study of drug users, and why?</li><li>What does a Cronbach's alpha of .62 tell you?</li></ol>
+<div class="box noprint">Want the in-depth version with worked examples and past-paper questions? <a href="../index.html#store">See premium notes</a> or <a href="../index.html#sessions">book a research help session</a>.</div></main>
+<footer><div class="in">© PsychologyInsight · Free resources for psychology students and researchers. Screening scales are not a diagnosis. In an emergency in Pakistan, call 1122 or 15. <a href="../index.html#sessions">Book a counselling session</a>.</div></footer>
+<script>{document.getElementById("printBtn").onclick=()=>window.print()}</script></body></html>
