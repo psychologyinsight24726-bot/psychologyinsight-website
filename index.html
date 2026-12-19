@@ -62,7 +62,9 @@ nav{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padd
 
 /* what's inside */
 .inside{background:var(--mint)}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+a.feat{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+a.feat:hover{border-color:var(--deep)}
 .feat h3{display:flex;align-items:center;gap:10px}
 .feat svg{flex:none}
 .feat p{color:var(--mute);margin:0}
@@ -186,12 +188,12 @@ footer a{display:block;padding:4px 0;text-decoration:none}
     PsychologyInsight
   </a>
   <div class="links">
-    <a href="free/index.html">Free library</a>
-    <a href="#store">Tools &amp; scales</a>
-    <a href="#store" data-cat="notes">Notes</a>
-    <a href="#sessions">Sessions</a>
+    <a href="free/index.html">Assessment</a>
+    <a href="#sessions" data-sess="ther">Psychotherapy</a>
+    <a href="#sessions" data-sess="thesis">Research</a>
+    <a href="#store" data-cat="tools">Research &amp; Clinical Tools</a>
+    <a href="#store" data-cat="notes">Study Notes</a>
     <a href="#pricing">Pricing</a>
-    <a href="#about">About</a>
     <a href="#account">My account</a>
   </div>
   <div class="right"><button class="btn sun small" id="cartBtn" aria-label="Open cart">Cart <span id="cartCount">0</span></button></div>
@@ -273,11 +275,12 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 </section>
 
 <section class="inside band">
-  <div class="wrap grid4">
-    <div class="feat"><h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="4" fill="#0e3b43"/><path d="M8 17 V12 M13 17 V8 M18 17 V14" stroke="#ffb547" stroke-width="3" stroke-linecap="round"/></svg>Scales &amp; tools</h3><p>Free scale forms with scoring keys, plus premium Excel scorers and SPSS syntax.</p></div>
-    <div class="feat"><h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="2" width="16" height="22" rx="3" fill="#0e3b43"/><path d="M9 8 H17 M9 12 H17 M9 16 H14" stroke="#ffb547" stroke-width="2.4" stroke-linecap="round"/></svg>Proposal &amp; thesis</h3><p>APA 7 templates, literature matrices and one-to-one review of your chapters.</p></div>
-    <div class="feat"><h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 H22 V18 H12 L7 22 V18 H4 Z" fill="#0e3b43"/><circle cx="9" cy="11.5" r="1.6" fill="#ffb547"/><circle cx="13" cy="11.5" r="1.6" fill="#ffb547"/><circle cx="17" cy="11.5" r="1.6" fill="#ffb547"/></svg>Counselling &amp; therapy</h3><p>Online sessions with qualified, licensed counsellors and clinical psychologists.</p></div>
-    <div class="feat"><h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6 C7 4 11 4 13 6 V22 C11 20 7 20 3 22 Z" fill="#0e3b43"/><path d="M23 6 C19 4 15 4 13 6 V22 C15 20 19 20 23 22 Z" fill="#ffb547"/></svg>Study notes</h3><p>Exam-ready notes for BS, MS and MPhil courses, from research methods to clinical.</p></div>
+  <div class="wrap grid5">
+    <a class="feat" href="free/index.html" ><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="4" fill="#0e3b43"/><path d="M8 9h10M8 13h10M8 17h6" stroke="#ffb547" stroke-width="2.4" stroke-linecap="round"/></svg>Assessment</h3><p>60 free psychological scales you can take online, with instant scoring.</p></a>
+    <a class="feat" href="#sessions" data-sess="ther"><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 H22 V18 H12 L7 22 V18 H4 Z" fill="#0e3b43"/><circle cx="9" cy="11.5" r="1.6" fill="#ffb547"/><circle cx="13" cy="11.5" r="1.6" fill="#ffb547"/><circle cx="17" cy="11.5" r="1.6" fill="#ffb547"/></svg>Psychotherapy</h3><p>Online counselling and therapy sessions with Dr. Ahsan Iqbal.</p></a>
+    <a class="feat" href="#sessions" data-sess="thesis"><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#0e3b43" stroke-width="3"/><path d="M16 16 L22 22" stroke="#ffb547" stroke-width="3.4" stroke-linecap="round"/></svg>Research</h3><p>Help with your proposal, thesis, data analysis and results chapter.</p></a>
+    <a class="feat" href="#store" data-cat="tools"><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="4" fill="#0e3b43"/><path d="M8 17 V12 M13 17 V8 M18 17 V14" stroke="#ffb547" stroke-width="3" stroke-linecap="round"/></svg>Research &amp; Clinical Tools</h3><p>Scoring kits, SPSS syntax, templates and validation guides.</p></a>
+    <a class="feat" href="#store" data-cat="notes"><h3><svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6 C7 4 11 4 13 6 V22 C11 20 7 20 3 22 Z" fill="#0e3b43"/><path d="M23 6 C19 4 15 4 13 6 V22 C15 20 19 20 23 22 Z" fill="#ffb547"/></svg>Study Notes</h3><p>Free and premium notes for BS, MS and MPhil psychology.</p></a>
   </div>
 </section>
 
@@ -425,7 +428,7 @@ const PAY={
 // ============================================
 const RATE=280; // PKR per USD, for display
 const LIC={ok:['ok','Scale free to use'],ac:['ac','Scale free for academic use'],own:['own','Original PsychologyInsight material']};
-const CATS=[['all','All'],['free','Free'],['tools','Scales & tools'],['templates','Templates'],['notes','Notes']];
+const CATS=[['all','All'],['free','Free'],['tools','Research & clinical tools'],['templates','Templates'],['notes','Notes']];
 const ITEMS=[
  {id:'dass',cat:'tools',name:'DASS-21 scoring kit',d:'Excel auto-scorer, SPSS syntax, severity cut-offs and a results write-up example.',p:499,lic:'ok'},
  {id:'phq',cat:'tools',name:'PHQ-9 depression scale',d:'Form, scoring key and severity bands. Free download.',p:0,lic:'ok'},
@@ -578,7 +581,8 @@ function route(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;
  const d=b.dataset;
- if(d.c){cat=d.c;renderTabs();renderItems()}
+ if(d.sess){sel.s=d.sess;sel.time=null;renderSess();renderCal()}
+ else if(d.c){cat=d.c;renderTabs();renderItems()}
  else if(d.cat){cat=d.cat;renderTabs();renderItems()}
  else if(d.add){if(!S.cart.includes(d.add))S.cart.push(d.add);save();renderCart();renderItems();toast('Added to cart')}
  else if(d.rm){S.cart=S.cart.filter(x=>x!==d.rm);save();renderCart();renderItems()}
