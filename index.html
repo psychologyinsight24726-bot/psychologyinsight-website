@@ -41,14 +41,16 @@ button{cursor:pointer}
 
 /* nav */
 header{position:sticky;top:0;z-index:20;background:var(--deep2);color:#fff}
-nav{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav{display:flex;align-items:center;gap:14px;max-width:1320px;margin:0 auto;padding:10px max(2vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:700 20px Sora,sans-serif;text-decoration:none}
 .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;color:#d5e8e6}
+.links a{padding:10px 10px;border-radius:8px;text-decoration:none;font-size:15px;color:#d5e8e6;white-space:nowrap}
+@media(min-width:1181px){nav{flex-wrap:nowrap}.links{flex-wrap:nowrap}}
+#cartBtn{white-space:nowrap}
 .links a:hover{background:#ffffff14;color:#fff}
 #cartBtn{position:relative}
 #cartCount{background:var(--coral);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:2px}
-@media(max-width:820px){.links{order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}nav .right{margin-left:auto}}
+@media(max-width:1180px){.links{order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}nav .right{margin-left:auto}}
 
 /* hero */
 .hero{background:var(--deep);color:#fff}
@@ -204,16 +206,16 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 <section class="hero band" id="home">
   <div class="wrap">
     <div>
-      <h1>Research help, scales and sessions for psychology</h1>
-      <p class="lead">Free scales and notes, premium scoring kits and thesis templates for students, researchers and psychologists, plus one-to-one help with your proposal, your data analysis, or your own wellbeing.</p>
+      <h1>Psychotherapy, Career Counselling &amp; Research Guidance</h1>
+      <p class="lead">Online therapy and career counselling with Dr. Ahsan Iqbal, plus expert guidance for psychology students and researchers on proposals, theses and data analysis, with 60 free scales and study notes.</p>
       <div class="ctas">
-        <a class="btn sun" href="#pricing">Start a membership</a>
+        <a class="btn sun" href="#sessions">Book a session</a>
         <a class="btn ghost" href="free/index.html">Browse free scales &amp; notes</a>
       </div>
       <div class="facts">
         <span><b>66</b>free scales and notes</span>
         <span><b>11</b>premium kits and templates</span>
-        <span><b>5</b>online session types</span>
+        <span><b>6</b>online session types</span>
       </div>
     </div>
     <svg viewBox="0 0 560 420" role="img" aria-label="A researcher's desk with a laptop showing a bell curve, a rating-scale questionnaire, notes and a video session window">
@@ -462,6 +464,7 @@ const SESS=[
  {id:'prop',name:'Proposal review',min:45,p:2500,d:'Feedback on your topic, aims, method and references.',research:1},
  {id:'thesis',name:'Thesis & data analysis help',min:60,p:3500,d:'SPSS, AMOS or R help, results chapter and interpretation.',research:1},
  {id:'sup',name:'Quick research call',min:30,p:1500,d:'A focused question on scales, sampling or write-up.',research:1},
+ {id:'career',name:'Career counselling',min:50,p:2500,d:'Choosing a degree, specialisation or career path, plus CV and interview guidance.'},
  {id:'coun',name:'Counselling session',min:50,p:3000,d:'With a licensed counsellor, for stress, study or life concerns.'},
  {id:'ther',name:'Therapy session',min:50,p:4000,d:'With a licensed clinical psychologist.'}
 ];
