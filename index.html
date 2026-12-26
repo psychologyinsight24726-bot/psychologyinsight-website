@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (Google Analytics via GTM-KTS536ZP). Sends page views only; scale answers, scores and checkout details are never sent. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KTS536ZP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PsychologyInsight | Online Psychotherapy, Career Counselling &amp; Research Guidance</title>
@@ -711,7 +719,7 @@ $('payForm').addEventListener('submit',e=>{
  $('mBody').innerHTML='';
  $('doneText').textContent=paid?`Thank you, ${S.name.split(' ')[0]}. Order ${p.ref} for PKR ${p.total.toLocaleString('en-US')} is waiting for us to check your Easypaisa payment (TID ${tid}). Your files, membership access or session link will be sent to ${email} and on WhatsApp once it is confirmed.`:`Your order ${p.ref} is confirmed. Details will be sent to ${email}.`;
  const msg=`Assalam o Alaikum. Order ${p.ref}\n${what}\nAmount: PKR ${p.total.toLocaleString('en-US')}\nEasypaisa TID: ${tid||'-'}\nName: ${S.name}\nEmail: ${email}\nPhone: ${phone}`;
- const wa=$('waBtn');wa.hidden=!PAY.whatsapp;wa.href='https://wa.me/'+PAY.whatsapp+'?text='+encodeURIComponent(msg);
+ const wa=$('waBtn');wa.hidden=!PAY.whatsapp;wa.href='https://wa.me/'+PAY.whatsapp;wa.onclick=e=>{e.preventDefault();window.open('https://wa.me/'+PAY.whatsapp+'?text='+encodeURIComponent(msg),'_blank','noopener')}; // order details stay out of the link so analytics never sees them
  pending=null;
 });
 $('copyNum').onclick=()=>{navigator.clipboard?.writeText(PAY.easypaisa).then(()=>toast('Number copied'),()=>toast(PAY.easypaisa))};
