@@ -6,4 +6,5 @@ Static website for psychologyinsight.org. Hosted on Netlify: every push to `main
 - `free/`: free scales and notes
 - `assessment/`: disorder screening batteries
 - `psychotherapy/`: disorder and therapy guides
+- `disorders/`: detailed disorder notes with case studies and APA 7 references
 - `policies/`: privacy, terms, cancellation and refunds
