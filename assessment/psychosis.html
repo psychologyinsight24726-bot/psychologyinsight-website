@@ -82,8 +82,17 @@ footer .in{max-width:900px;margin:0 auto;padding:22px max(4vw,16px)}
 const D=JSON.parse(document.getElementById('data').textContent);
 const stage=document.getElementById('stage');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let tests=null,step=0,ans=[];
+let tests=null,step=0,ans=[],who='';
 const band=(v,b)=>{if(!b)return '';for(const [mx,l] of b)if(v<=mx+1e-9)return l;return b[b.length-1][1]};
+function askName(){
+ stage.innerHTML=`<div class="q" id="nmBox"><p><label for="nm">Please enter your name to begin</label></p><input id="nm" type="text" autocomplete="name" maxlength="80" aria-describedby="nmMsg nmNote" value="${esc(who)}" style="width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit"><p class="note" id="nmNote" style="margin:8px 0 0;font-weight:400">Your name is shown on your results and PDF. It stays on your device and is not sent to us.</p></div><p id="nmMsg" role="alert" style="color:#e0533e;font-weight:600"></p><div class="tools"><button class="btn dark" id="nmGo" type="button">Continue</button></div>`;
+ const nm=document.getElementById('nm');
+ const ok=()=>{const v=nm.value.trim().replace(/\s+/g,' ');if(!v){document.getElementById('nmBox').classList.add('miss');document.getElementById('nmMsg').textContent='Please enter your name.';nm.focus();return}who=v;if(D.tests.includes('SEX'))chooseSex();else{tests=D.tests;begin()}};
+ document.getElementById('nmGo').onclick=ok;
+ nm.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ok()}};
+ stage.scrollIntoView({behavior:'smooth',block:'start'});
+ nm.focus({preventScroll:true});
+}
 function chooseSex(){
  stage.innerHTML=`<div class="q"><p>This battery starts with questions that differ for men and women. Please choose:</p><div class="opts"><label><input type="radio" name="sx" value="m"> Male</label><label><input type="radio" name="sx" value="f"> Female</label></div></div><div class="tools"><button class="btn dark" id="sxGo" type="button">Continue</button></div>`;
  document.getElementById('sxGo').onclick=()=>{const c=stage.querySelector('input[name=sx]:checked');if(!c)return;tests=D.tests.map(t=>t==='SEX'?D.mos[c.value]:t);begin()};
@@ -127,11 +136,11 @@ function results(){
  let sum=flagged.length?`<div class="box warn"><b>${flagged.length} of ${tests.filter(t=>t.flag).length} scored screen${tests.filter(t=>t.flag).length>1?'s':''} ${flagged.length===1?'is':'are'} above the usual threshold.</b><ul>${flagged.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>This doesn't mean you have a disorder, but a full assessment with a qualified professional is recommended.</div>`
   :`<div class="box"><b>None of the scored screens are above the usual threshold.</b> If you are still struggling, that matters. Talking to a professional can help.</div>`;
  if(safety)sum=`<div class="box warn"><b>Please reach out today.</b> You said you have had thoughts of being better off dead or of hurting yourself. You deserve support now. Talk to someone you trust, contact a doctor or psychologist, or call <b>1122</b> in an emergency.</div>`+sum;
- stage.innerHTML=`<h2 style="margin-top:28px">Your combined results</h2>${sum}${html}<div class="box noprint" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>Discuss your results with <b>Dr. Ahsan Iqbal</b>, Psychotherapist and Researcher.</span><a class="btn dark" href="../index.html#sessions">Book a session</a></div><div class="tools noprint"><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button><button class="btn ghost" type="button" id="again">Start again</button></div><p class="note">Screening results only, not a diagnosis. Nothing you entered was sent anywhere.</p>`;
- document.getElementById('again').onclick=()=>{D.tests.includes('SEX')?chooseSex():begin()};
+ stage.innerHTML=`<h2 style="margin-top:28px">Your combined results</h2><p style="font-size:18px;overflow-wrap:anywhere"><b>Name:</b> ${esc(who)}</p>${sum}${html}<div class="box noprint" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>Discuss your results with <b>Dr. Ahsan Iqbal</b>, Psychotherapist and Researcher.</span><a class="btn dark" href="../index.html#sessions">Book a session</a></div><div class="tools noprint"><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button><button class="btn ghost" type="button" id="again">Start again</button></div><p class="note">Screening results only, not a diagnosis. Nothing you entered was sent anywhere.</p>`;
+ document.getElementById('again').onclick=askName;
  stage.scrollIntoView({behavior:'smooth',block:'start'});
 }
-const start=()=>{document.getElementById('go').parentElement.style.display='none';if(D.tests.includes('SEX'))chooseSex();else{tests=D.tests;begin()}};
+const start=()=>{document.getElementById('go').parentElement.style.display='none';askName()};
 document.getElementById('go').onclick=start;
 document.getElementById('startTop').onclick=ev=>{ev.preventDefault();start()};
 }
