@@ -67,6 +67,22 @@ nav{display:flex;align-items:center;gap:14px;max-width:1320px;margin:0 auto;padd
 @media(min-width:1181px){nav{flex-wrap:nowrap}.links{flex-wrap:nowrap}}
 #cartBtn{white-space:nowrap}
 .links a:hover{background:#ffffff14;color:#fff}
+#searchBtn{border:1.5px solid #ffffff66;color:#fff;background:transparent;white-space:nowrap}
+#searchBtn:hover{background:#ffffff14}
+nav .right{display:flex;gap:8px;flex:none}
+@media(max-width:560px),(min-width:1181px) and (max-width:1319px){#searchBtn span{display:none}#searchBtn{width:44px;padding:0}}
+@media(max-width:480px){nav{gap:8px;padding-inline:12px}.logo{font-size:16px;gap:6px}.logo svg{width:28px;height:28px}nav .right{gap:6px}#cartBtn{padding:0 11px}}
+.find{position:fixed;inset:0 0 auto;margin:min(9vh,80px) auto 0;width:min(680px,calc(100% - 24px));max-width:none;max-height:min(80vh,720px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+.find[open]{display:flex;flex-direction:column}
+.find::backdrop{background:#0008}
+.findtop{display:flex;gap:6px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.findtop input{flex:1;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+#findOut{overflow-y:auto;padding:8px 12px 14px}
+#findMsg{padding:8px 10px 0;margin:0}
+#findList a{display:block;padding:10px;border-radius:12px;text-decoration:none}
+#findList a:hover,#findList a:focus{background:var(--mint)}
+#findList small{display:block;color:var(--mute);font-size:14px}
+#findList .kind{font-size:12px;font-weight:600;color:var(--mute);margin-left:6px;white-space:nowrap}
 #cartBtn{position:relative}
 #cartCount{background:var(--coral);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:2px}
 @media(max-width:1180px){.links{order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{flex:none}nav .right{margin-left:auto}}
@@ -221,7 +237,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}footer .copy{grid-colu
     <a href="#pricing">Pricing</a>
     <a href="#account">My account</a>
   </div>
-  <div class="right"><button class="btn sun small" id="cartBtn" aria-label="Open cart">Cart <span id="cartCount">0</span></button></div>
+  <div class="right"><button class="btn small" id="searchBtn" aria-label="Search the website" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button><button class="btn sun small" id="cartBtn" aria-label="Open cart">Cart <span id="cartCount">0</span></button></div>
 </nav>
 </header>
 
@@ -462,6 +478,11 @@ footer a{display:block;padding:4px 0;text-decoration:none}footer .copy{grid-colu
   <button class="btn sun" id="checkout">Checkout</button>
 </aside>
 
+<dialog class="find" id="find" aria-label="Search the website">
+  <div class="findtop"><input type="text" inputmode="search" id="findQ" placeholder="Search tests, disorders, therapy, notes" aria-label="Search the website" autocomplete="off" enterkeyhint="search"><button class="x" id="closeFind" aria-label="Close search">×</button></div>
+  <div id="findOut"><p class="note" id="findMsg" role="status"></p><div id="findList"></div></div>
+</dialog>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="box">
     <button class="x" id="closeModal" aria-label="Close" style="position:absolute;top:10px;right:10px">×</button>
@@ -680,6 +701,58 @@ document.addEventListener('click',e=>{
 });
 for(const g of ['r','c'])$('stype-'+g).addEventListener('change',e=>{SEL[g].s=e.target.value;SEL[g].time=null;renderCal()});
 $('q').addEventListener('input',renderItems);
+// Website search. Pages come from search-index.json (rebuilt by site_seo.py); paid items and sessions come from the lists above.
+// What people type stays in the browser: it is never put in an address or sent to analytics.
+let PAGES=null;
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/([a-z])(\d)/g,'$1 $2').replace(/[^a-z0-9]+/g,' ').trim(); // PHQ9, PHQ-9 and phq 9 all match
+const SKIP=new Set('a an and are for from i in is my of on or the to what with'.split(' '));
+const entry=(n,t,d,k,attr)=>({n,t,d,attr,N:plain(n).split(' '),K:plain(k+' '+t).split(' '),D:plain(d).split(' ')});
+const SHOP=[...ITEMS.filter(i=>i.p>0).map(i=>entry(i.name,'Shop',i.d+' '+money(i.p),'buy',`href="#store" data-find="${i.id}"`)),
+ ...SESS.map(s=>entry(s.name,'Session',s.d,'book appointment online',`href="#${s.g==='r'?'research':'sessions'}" data-sess="${s.id}"`)),
+ entry('Plans and pricing','Page','Free, Scholar, Researcher and Institution plans.','membership cost price subscription','href="#pricing"')];
+function near(a,b,max){ // spelling distance, for typos
+ if(Math.abs(a.length-b.length)>max)return false;
+ let r=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){const p=r;r=[i];for(let j=1;j<=b.length;j++)r[j]=Math.min(p[j]+1,r[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1))}
+ return r[b.length]<=max;
+}
+function lookup(q){
+ let w=plain(q).split(' ').filter(Boolean);const k=w.filter(x=>!SKIP.has(x));if(k.length)w=k;
+ if(!w.length)return [];
+ const run=hit=>[...SHOP,...(PAGES||[])].map(p=>{
+  let s=0;
+  for(const x of w){const v=p.N.some(y=>y===x)?9:p.N.some(y=>hit(x,y))?6:p.K.some(y=>y===x)?5:p.K.some(y=>hit(x,y))?3:p.D.some(y=>hit(x,y))?1:0;if(!v)return null;s+=v}
+  return {p,s:s+(p.N.join(' ').startsWith(w.join(' '))?4:0)};
+ }).filter(Boolean).sort((a,b)=>b.s-a.s||a.p.n.length-b.p.n.length).map(x=>x.p);
+ const r=run((x,y)=>y.startsWith(x));
+ return r.length?r:run((x,y)=>y.startsWith(x)||x.length>4&&near(x,y,x.length>7?2:1));
+}
+let findState='';
+function renderFind(){
+ const q=$('findQ').value.trim(),r=q?lookup(q):[],top=r.slice(0,20);
+ $('findList').innerHTML=top.map(p=>`<a ${p.attr}><b>${esc(p.n)}</b><span class="kind">${esc(p.t)}</span><small>${esc(p.d)}</small></a>`).join('');
+ $('findMsg').textContent=!q?'Type a test, disorder, therapy or topic, such as anxiety, PHQ-9 or SPSS.':findState==='loading'?'Searching…':
+  (r.length?(r.length>20?`Showing the best 20 of ${r.length} results`:r.length+(r.length===1?' result':' results')):'Nothing found. Try a shorter or different word.')+(findState==='failed'?' The full page list did not load, so only shop items and sessions are shown. Close and reopen search to try again.':'');
+}
+async function openFind(){
+ openCart(false);$('find').showModal();$('findQ').select();
+ if(!PAGES&&findState!=='loading'){
+  findState='loading';renderFind();
+  try{const r=await fetch('search-index.json');if(!r.ok)throw 0;PAGES=(await r.json()).map(([n,u,t,d,k])=>entry(n,t,d,k,`href="${esc(u)}"`));findState=''}
+  catch(e){findState='failed'}
+ }
+ renderFind();
+}
+$('searchBtn').onclick=openFind;
+$('closeFind').onclick=()=>$('find').close();
+$('findQ').addEventListener('input',renderFind);
+$('findQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const a=$('findList').querySelector('a');if(a)a.click()}});
+$('find').addEventListener('click',e=>{
+ if(e.target===$('find'))return $('find').close();
+ const a=e.target.closest('a');if(!a)return;
+ if(a.dataset.find){cat='all';$('q').value=ITEMS.find(i=>i.id===a.dataset.find).name;renderTabs();renderItems()}
+ if(a.getAttribute('href')[0]==='#')$('find').close();
+});
 $('cartBtn').onclick=()=>openCart(true);
 $('closeCart').onclick=()=>openCart(false);
 $('scrim').onclick=()=>{openCart(false);closeModal()};
