@@ -141,7 +141,7 @@ function results(){
   if(t.safety!=null&&a[t.safety]>0)safety=true;
   html+=`<div class="q"><h3 style="margin-top:0">${t.name}</h3>`;
   const got=[];
-  t.dims.forEach((d,di)=>{const r=score(t,a,d);const show=d.m==='sum'?Math.round(r.s):r.s.toFixed(d.m==='mean100'?0:2);
+  t.dims.forEach((d,di)=>{if(!Object.keys(d.w).length)return;const r=score(t,a,d);const show=d.m==='sum'?Math.round(r.s):r.s.toFixed(d.m==='mean100'?0:2);
    got.push(`${d.n} ${show} of ${+r.mx.toFixed(2)}${d.b?' ('+band(r.s,d.b)+')':''}`);
    html+=`<p style="margin:6px 0 0"><b>${esc(d.n)}:</b> ${show} <span class="note">(range ${+r.mn.toFixed(2)} to ${+r.mx.toFixed(2)})</span>${d.b?' · '+esc(band(r.s,d.b)):''}</p><div class="bar"><i style="width:${r.mx>r.mn?(r.s-r.mn)/(r.mx-r.mn)*100:0}%"></i></div>`});
   if(t.flag){const [di,cut,msg]=t.flag;const d=t.dims[di<0?t.dims.length+di:di];const r=score(t,a,d);if(r.s>=cut){flagged.push(msg);html+=`<p style="margin:4px 0 0;color:#c2410c;font-weight:600">Above the usual screening threshold</p>`}else html+=`<p class="note" style="margin:4px 0 0">Below the usual screening threshold</p>`}
