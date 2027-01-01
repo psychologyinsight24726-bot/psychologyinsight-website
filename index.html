@@ -253,7 +253,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}footer .copy{grid-colu
         <a class="btn ghost" href="free/index.html#notes">Explore Free Resources</a>
       </div>
       <div class="facts">
-        <span><b>2011</b>free scales and notes</span>
+        <span><b>2007</b>free scales and notes</span>
         <span><b>11</b>premium kits and templates</span>
         <span><b>7</b>online session types</span>
       </div>
@@ -536,12 +536,10 @@ const ITEMS=[
  {id:'ipipf',cat:'tools',name:'IPIP Big Five, 50 items',d:'Items and scoring key for all five traits.',p:0,lic:'ok'},
  {id:'rsesf',cat:'tools',name:'Rosenberg Self-Esteem Scale',d:'10 items with reverse-scoring key.',p:0,lic:'ok'},
  {id:'swls',cat:'tools',name:'Satisfaction With Life Scale',d:'5 items, scoring and interpretation bands.',p:0,lic:'ok'},
- {id:'gse',cat:'tools',name:'General Self-Efficacy Scale',d:'10 items with scoring guide.',p:0,lic:'ok'},
  {id:'k10',cat:'tools',name:'Kessler Distress Scale (K10)',d:'10 items with distress level bands.',p:0,lic:'ok'},
  {id:'audit',cat:'tools',name:'AUDIT alcohol use test (WHO)',d:'10 items, scoring and risk zones.',p:0,lic:'ok'},
- {id:'pssf',cat:'tools',name:'Perceived Stress Scale (PSS-10)',d:'10 items with reverse-scoring key, for academic use.',p:0,lic:'ac'},
  {id:'ipip',cat:'tools',name:'IPIP Big Five (50 items) kit',d:'Item list, reverse-scoring key, SPSS syntax and reliability check steps.',p:399,lic:'ok'},
- {id:'rses',cat:'tools',name:'Self-esteem & stress scoring sheets',d:'Rosenberg Self-Esteem and Perceived Stress Scale scorers with norms tables.',p:299,lic:'ac'},
+ {id:'rses',cat:'tools',name:'Self-esteem scoring sheet',d:'Rosenberg Self-Esteem Scale scorer with norms tables.',p:299,lic:'ok'},
  {id:'valid',cat:'tools',name:'Scale translation & validation guide',d:'Back-translation, expert review, EFA and CFA steps, with reporting tables.',p:1199,lic:'own'},
  {id:'prop',cat:'templates',name:'Thesis proposal template (APA 7)',d:'Section-by-section template with prompts, sample aims and a timeline sheet.',p:799,lic:'own'},
  {id:'lit',cat:'templates',name:'Literature review matrix',d:'Excel matrix to log studies, samples, measures and findings, with filters.',p:349,lic:'own'},
@@ -758,7 +756,7 @@ $('closeCart').onclick=()=>openCart(false);
 $('scrim').onclick=()=>{openCart(false);closeModal()};
 $('closeModal').onclick=closeModal;
 addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);closeModal()}});
-$('checkout').onclick=()=>{const its=S.cart.map(id=>ITEMS.find(i=>i.id===id));openModal({kind:'cart',title:'Checkout',lines:its.map(i=>[i.name,money(i.p)]),total:its.reduce((a,i)=>a+i.p,0)})};
+$('checkout').onclick=()=>{const its=S.cart.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);openModal({kind:'cart',title:'Checkout',lines:its.map(i=>[i.name,money(i.p)]),total:its.reduce((a,i)=>a+i.p,0)})};
 for(const g of ['r','c'])$('bookBtn-'+g).onclick=()=>{const sel=SEL[g];const s=SESS.find(x=>x.id===sel.s);const d=new Date(sel.day+'T00:00');openModal({kind:'sess',g,title:'Confirm your session',lines:[[s.name,s.min+' min'],['When',d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})+' at '+sel.time]],total:sessPrice(s)})};
 $('payForm').addEventListener('submit',e=>{
  e.preventDefault();if(!pending)return;
